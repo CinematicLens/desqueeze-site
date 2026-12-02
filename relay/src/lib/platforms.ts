@@ -9,6 +9,8 @@ export const PLATFORMS: Record<
 		limit: number;
 		color: string;
 		hint: string;
+		/** Live auto-post needs a server or dedicated OAuth wrapper. */
+		autoPost: 'live' | 'coming_soon';
 	}
 > = {
 	x: {
@@ -18,6 +20,7 @@ export const PLATFORMS: Record<
 		limit: 280,
 		color: '#e7e9ea',
 		hint: 'Short hooks, trailers, stills',
+		autoPost: 'coming_soon',
 	},
 	linkedin: {
 		id: 'linkedin',
@@ -26,6 +29,7 @@ export const PLATFORMS: Record<
 		limit: 3000,
 		color: '#70b5f9',
 		hint: 'Behind-the-scenes & hiring',
+		autoPost: 'coming_soon',
 	},
 	instagram: {
 		id: 'instagram',
@@ -34,6 +38,7 @@ export const PLATFORMS: Record<
 		limit: 2200,
 		color: '#f77737',
 		hint: 'Frames, reels, stories',
+		autoPost: 'coming_soon',
 	},
 	facebook: {
 		id: 'facebook',
@@ -42,6 +47,7 @@ export const PLATFORMS: Record<
 		limit: 63206,
 		color: '#8696ce',
 		hint: 'Community & event posts',
+		autoPost: 'coming_soon',
 	},
 	threads: {
 		id: 'threads',
@@ -50,6 +56,7 @@ export const PLATFORMS: Record<
 		limit: 500,
 		color: '#f3f5f7',
 		hint: 'Conversational updates',
+		autoPost: 'coming_soon',
 	},
 	bluesky: {
 		id: 'bluesky',
@@ -58,6 +65,7 @@ export const PLATFORMS: Record<
 		limit: 300,
 		color: '#7dd3fc',
 		hint: 'Open-network chatter',
+		autoPost: 'coming_soon',
 	},
 	youtube: {
 		id: 'youtube',
@@ -65,7 +73,8 @@ export const PLATFORMS: Record<
 		short: 'YT',
 		limit: 5000,
 		color: '#ff6b6b',
-		hint: 'Descriptions & community',
+		hint: 'OAuth upload into YouTube Studio',
+		autoPost: 'live',
 	},
 	tiktok: {
 		id: 'tiktok',
@@ -74,6 +83,7 @@ export const PLATFORMS: Record<
 		limit: 2200,
 		color: '#69C9D0',
 		hint: 'Short-form captions',
+		autoPost: 'coming_soon',
 	},
 };
 

@@ -55,9 +55,17 @@ export function AccountsPanel() {
 				<p className="text-xs font-semibold tracking-[0.18em] text-cyan-300">ACCOUNTS</p>
 				<h1 className="brand-font mt-2 text-3xl text-white sm:text-4xl">Connect social channels</h1>
 				<p className="mt-2 max-w-2xl text-sm text-white/60">
-					Demo mode works immediately so you can schedule and publish end-to-end. Bind live API secrets later for real network
-					delivery (X, LinkedIn, Bluesky, …).
+					<strong className="font-semibold text-white/85">YouTube:</strong> use{' '}
+					<a className="text-cyan-300 hover:underline" href="/app/youtube">
+						OAuth → YouTube Studio
+					</a>{' '}
+					for real uploads. <strong className="font-semibold text-amber-200/90">Coming soon:</strong> auto-post to X, LinkedIn,
+					and Instagram (needs a server or separate wrappers).
 				</p>
+			</div>
+
+			<div className="rounded-2xl border border-amber-400/25 bg-amber-400/10 px-4 py-3 text-sm text-amber-50">
+				Coming soon — Auto-post to X / LinkedIn / IG too
 			</div>
 
 			<form onSubmit={connect} className="panel grid gap-4 rounded-2xl p-5 sm:grid-cols-2 lg:grid-cols-4">

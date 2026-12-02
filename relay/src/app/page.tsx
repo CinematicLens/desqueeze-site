@@ -14,24 +14,27 @@ export default function LandingPage() {
 						Post everywhere.
 					</h1>
 					<p className="anim-rise mt-5 max-w-xl text-lg leading-relaxed text-white/70">
-						Relay is your social media desk for filmmakers and creators — compose, queue, and publish across X, LinkedIn,
-						Instagram, and more from one calendar.
+						Relay is your social desk for filmmakers — push to YouTube Studio with Google OAuth today. Auto-post to X,
+						LinkedIn, and Instagram is coming soon.
 					</p>
 					<div className="anim-rise mt-8 flex flex-wrap gap-3">
 						<Link
-							href="/app"
+							href="/app/youtube"
 							className="inline-flex items-center gap-2 rounded-md bg-cyan-300 px-5 py-3 text-sm font-semibold text-black transition hover:brightness-105"
 						>
-							Open Relay
+							Push to YouTube Studio
 							<ArrowRight className="h-4 w-4" />
 						</Link>
 						<Link
-							href="/app/youtube"
+							href="/app"
 							className="inline-flex items-center gap-2 rounded-md border border-white/20 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/5"
 						>
-							Push to YouTube Studio
+							Open calendar
 						</Link>
 					</div>
+					<p className="anim-rise mt-4 text-xs font-semibold uppercase tracking-[0.16em] text-white/45">
+						Coming soon · Auto-post to X / LinkedIn / IG
+					</p>
 				</div>
 			</section>
 
@@ -39,18 +42,18 @@ export default function LandingPage() {
 				{[
 					{
 						icon: Megaphone,
-						title: 'Compose once',
-						copy: 'Write for every network with per-platform limits and account targeting.',
+						title: 'YouTube Studio now',
+						copy: 'Google OAuth in the browser uploads straight into your channel — schedule with YouTube publishAt.',
 					},
 					{
 						icon: CalendarClock,
 						title: 'Calendar queue',
-						copy: 'Drag your week into shape. Drafts, scheduled posts, and publish-now in one place.',
+						copy: 'Drafts and week planning stay in Relay while YouTube handles go-live timing.',
 					},
 					{
 						icon: Share2,
-						title: 'Cross-post',
-						copy: 'Connect demo or live accounts and ship the same story across social without tab chaos.',
+						title: 'X / LinkedIn / IG',
+						copy: 'Coming soon — true auto-post still needs a server or separate OAuth wrappers per network.',
 					},
 				].map((item) => (
 					<div key={item.title} className="panel rounded-2xl p-6">

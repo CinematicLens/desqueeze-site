@@ -92,9 +92,14 @@ export function ComposeForm() {
 
 				<div className="mt-6">
 					<p className="text-sm font-semibold text-white">Networks</p>
+					<p className="mt-1 text-xs text-white/45">
+						Live push: YouTube Studio OAuth.{' '}
+						<span className="text-amber-200/90">Auto-post to X / LinkedIn / IG — coming soon.</span>
+					</p>
 					<div className="mt-3 flex flex-wrap gap-2">
 						{PLATFORM_LIST.map((p) => {
 							const on = platforms.includes(p.id);
+							const soon = p.autoPost === 'coming_soon';
 							return (
 								<button
 									key={p.id}
@@ -103,12 +108,17 @@ export function ComposeForm() {
 									className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
 										on ? 'border-cyan-300/40 bg-cyan-300/15 text-cyan-100' : 'border-white/15 text-white/60 hover:bg-white/5'
 									}`}
+									title={soon ? 'Auto-post coming soon' : 'Live via YouTube Studio OAuth'}
 								>
 									{p.label}
+									{soon ? <span className="ml-1 text-[10px] font-medium text-amber-200/80">soon</span> : null}
 								</button>
 							);
 						})}
 					</div>
+					<a href="/app/youtube" className="mt-3 inline-block text-xs font-semibold text-cyan-300 hover:underline">
+						For real uploads → Push to YouTube Studio
+					</a>
 				</div>
 
 				{error ? <p className="mt-4 text-sm text-red-300">{error}</p> : null}

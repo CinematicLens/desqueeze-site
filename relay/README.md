@@ -10,6 +10,7 @@ Postiz-style social media scheduler for the DeSqueeze / Film Suite ecosystem.
 - Due-post worker via `/api/publish/tick`
 - Live API hooks ready for `X_*`, `LINKEDIN_ACCESS_TOKEN`, `BLUESKY_*` secrets
 - **YouTube Studio OAuth upload** (`/app/youtube`): Google sign-in in the browser, resumable upload straight into your channel / Studio, optional `publishAt` schedule
+- **Coming soon:** auto-post to X / LinkedIn / Instagram (still needs a server or separate OAuth wrappers)
 
 ## YouTube Studio setup
 
