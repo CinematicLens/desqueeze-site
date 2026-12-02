@@ -15,8 +15,8 @@
   </script>
 
   <title>Anamorphic Desqueeze — Live Monitor, Batch Export &amp; CinemaScope Workflow | DeSqueeze Studio</title>
-  <meta name="description" content="Anamorphic desqueeze workflow: live-record and batch correct on iOS, Android, Mac, Windows. Compatible with Sirui, Moment, Moondog, and custom ratios — CinemaScope 2.39:1 delivery." />
-  <meta name="keywords" content="anamorphic desqueeze, Sirui anamorphic, Moment anamorphic, CinemaScope export, 1.33x 2x desqueeze, live record anamorphic iPhone, anamorphic Android Windows" />
+  <meta name="description" content="Anamorphic desqueeze workflow: live-record and batch correct on iOS, Android, Mac, Windows — then Relay for YouTube Studio OAuth upload. Compatible with Sirui, Moment, Moondog, and custom ratios — CinemaScope 2.39:1 delivery." />
+  <meta name="keywords" content="anamorphic desqueeze, Sirui anamorphic, Moment anamorphic, CinemaScope export, 1.33x 2x desqueeze, live record anamorphic iPhone, anamorphic Android Windows, Relay YouTube Studio upload" />
   <meta name="lens-compatibility" content="Sirui, Moment, Moondog Labs, Vazen — independent third-party tools, not affiliated" />
   <link rel="canonical" href="https://anamorphic-desqueeze.com/anamorphic.html" />
   <link rel="alternate" hreflang="en-us" href="https://anamorphic-desqueeze.com/anamorphic.html" />
@@ -38,7 +38,7 @@
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Anamorphic Desqueeze Workflow",
-    "description": "Professional anamorphic desqueeze from capture through CinemaScope delivery on iOS, Android, Mac, and Windows.",
+    "description": "Professional anamorphic desqueeze from capture through CinemaScope delivery on iOS, Android, Mac, and Windows — then Relay for YouTube Studio OAuth upload.",
     "url": "https://anamorphic-desqueeze.com/anamorphic.html",
     "isPartOf": { "@type": "WebSite", "name": "DeSqueeze Studio", "url": "https://anamorphic-desqueeze.com/" },
     "primaryImageOfPage": {
@@ -100,11 +100,12 @@
         <div class="hub-hero__copy">
           <p class="product-hero__eyebrow">Filmmaking software · Anamorphic lane</p>
           <h1 id="anamorphic-landing-title">Anamorphic Desqueeze — built for capture through delivery</h1>
-          <p class="hub-hero__tool-body"><strong>Anamorphic Desqueezer</strong> — live monitor, ratios, scopes, ProRes / FCPXML export. Ratio math, monitoring, batch correction, and CinemaScope export without opening a full NLE.</p>
+          <p class="hub-hero__tool-body"><strong>Anamorphic Desqueezer</strong> — live monitor, ratios, scopes, ProRes / FCPXML export. Ratio math, monitoring, batch correction, and CinemaScope export without opening a full NLE. Then <strong><a href="/relay">Relay</a></strong> pushes the finished clip into YouTube Studio with Google OAuth on your machine.</p>
           <ul class="hub-hero__tool-bullets">
             <li>Live de-squeeze monitor with 2.39:1 guides, zebras, waveform, false color, and focus peaking</li>
             <li>Batch video and stills — 1.33× through 2× — with true CinemaScope export</li>
             <li>iOS · Android · Mac · Windows — same job on every platform</li>
+            <li><a href="/relay">Relay</a> — upload to YouTube Studio (browser → YouTube). X / LinkedIn / IG auto-post coming soon</li>
           </ul>
           <div class="sell-trust" aria-label="Trust signals">
             <span>Official Apple App Store · Play · Microsoft</span>
@@ -115,6 +116,7 @@
             <a class="product-cta product-cta--primary" href="https://apps.apple.com/app/anamorphicdesqueezer/id6757354068" target="_blank" rel="noopener">Get on Apple App Store</a>
             <a class="product-cta product-cta--primary" href="https://play.google.com/store/apps/details?id=com.squeezer.app" target="_blank" rel="noopener">Get on Google Play</a>
             <a class="product-cta" href="/get-apps.html">All store links</a>
+            <a class="product-cta" href="/relay">Relay · YouTube upload</a>
             <a class="product-cta" href="/anamorphic-desqueeze-iphone.html">iPhone features</a>
           </div>
         </div>
@@ -184,6 +186,7 @@
       <div class="product-hero__ctas store-shots__buy">
         <a class="product-cta product-cta--primary" href="https://apps.apple.com/app/anamorphicdesqueezer/id6757354068" target="_blank" rel="noopener">Get Anamorphic Desqueezer</a>
         <a class="product-cta" href="/get-apps.html">All platforms</a>
+        <a class="product-cta" href="/relay">Then deliver with Relay</a>
       </div>
     </section>
 
@@ -194,8 +197,21 @@
           <li><strong>Shoot live</strong> — <a href="/anamorphic-desqueeze-iphone.html">Anamorphic Desqueezer</a> on iPhone / iPad / Mac, or Pro Cam on Android.</li>
           <li><strong>Finish batch</strong> — Android Desqueezer or Windows AnamorphicDesqueezePro for folder post.</li>
           <li><strong>Grade</strong> — optional <a href="/cinelutlivegrade.html">CineLut Live Grade</a> for LUT/CDL dailies on Mac.</li>
-          <li><strong>Deliver</strong> — <a href="/get-apps.html">Get apps</a> for every store link in one place.</li>
+          <li><strong>Deliver</strong> — export CinemaScope from the apps, then <a href="/relay">Relay</a> for YouTube Studio OAuth upload (video stays on your machine until it goes browser → YouTube). Store links: <a href="/get-apps.html">Get apps</a>.</li>
         </ol>
+      </section>
+
+      <section class="product-panel anamorphic-landing__panel" id="anamorphic-relay" aria-labelledby="anamorphic-relay-title">
+        <h2 id="anamorphic-relay-title">Relay — YouTube delivery after desqueeze</h2>
+        <p>
+          When the CinemaScope file is ready, open <a href="/relay">Relay</a> to connect Google OAuth and push straight into
+          <a href="https://studio.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube Studio</a>.
+          Highlighted setup URLs (Console, Authorized JavaScript origins like <code>http://localhost:3000</code>, Studio) live on the Relay guide.
+        </p>
+        <div class="product-hero__ctas">
+          <a class="product-cta product-cta--primary" href="/relay#oauth-urls">Relay OAuth URLs &amp; guide</a>
+          <a class="product-cta" href="/privacy.html">Privacy · Relay / OAuth</a>
+        </div>
       </section>
 
       <section class="product-panel anamorphic-landing__panel" id="anamorphic-platforms">
@@ -231,6 +247,7 @@
         <p class="anamorphic-landing__guide-links">
           <a href="/anamorphic-desqueeze-iphone.html">iPhone product page</a> ·
           <a href="/get-apps.html">Get apps</a> ·
+          <a href="/relay">Relay · YouTube Studio upload</a> ·
           <a href="/how-to-desqueeze-1-33x.html">1.33× how-to</a> ·
           <a href="/cinemascope-export-online.html">Cinemascope export</a> ·
           <a href="/guides.html">Guides index</a>
