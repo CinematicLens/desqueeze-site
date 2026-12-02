@@ -26,10 +26,10 @@ export default function LandingPage() {
 							<ArrowRight className="h-4 w-4" />
 						</Link>
 						<Link
-							href="/app/compose"
+							href="/app/youtube"
 							className="inline-flex items-center gap-2 rounded-md border border-white/20 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/5"
 						>
-							Compose a post
+							Push to YouTube Studio
 						</Link>
 					</div>
 				</div>

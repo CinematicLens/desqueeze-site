@@ -2,11 +2,12 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { CalendarDays, Link2, PenSquare, ListTodo } from 'lucide-react';
+import { CalendarDays, Clapperboard, Link2, PenSquare, ListTodo } from 'lucide-react';
 
 const items = [
 	{ href: '/app', label: 'Calendar', icon: CalendarDays },
 	{ href: '/app/compose', label: 'Compose', icon: PenSquare },
+	{ href: '/app/youtube', label: 'YouTube', icon: Clapperboard },
 	{ href: '/app/queue', label: 'Queue', icon: ListTodo },
 	{ href: '/app/accounts', label: 'Accounts', icon: Link2 },
 ];

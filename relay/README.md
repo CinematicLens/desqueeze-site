@@ -9,6 +9,15 @@ Postiz-style social media scheduler for the DeSqueeze / Film Suite ecosystem.
 - Connect demo social accounts immediately
 - Due-post worker via `/api/publish/tick`
 - Live API hooks ready for `X_*`, `LINKEDIN_ACCESS_TOKEN`, `BLUESKY_*` secrets
+- **YouTube Studio OAuth upload** (`/app/youtube`): Google sign-in in the browser, resumable upload straight into your channel / Studio, optional `publishAt` schedule
+
+## YouTube Studio setup
+
+1. Google Cloud Console → enable **YouTube Data API v3**
+2. Create **OAuth client ID** type **Web application**
+3. Authorized JavaScript origins: `http://localhost:3000` (and your production origin)
+4. Paste the Client ID into Relay → **YouTube**, or set `NEXT_PUBLIC_GOOGLE_CLIENT_ID`
+5. Click **Connect YouTube (OAuth)** → upload → open the video in Studio
 
 ## Run
 
