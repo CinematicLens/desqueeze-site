@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+
+  <title>Relay — Upload to YouTube Studio (end-user guide) | DeSqueeze Studio</title>
+  <meta name="description" content="Complete process: sign in with Google OAuth on your machine and push videos straight into YouTube Studio. Relay does not store your video or Google password on a server." />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://anamorphic-desqueeze.com/relay" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Relay — Upload to YouTube Studio | DeSqueeze Studio" />
+  <meta property="og:description" content="OAuth on your browser → upload straight into your YouTube Studio. Coming soon: X / LinkedIn / IG auto-post." />
+  <meta property="og:url" content="https://anamorphic-desqueeze.com/relay" />
+  <meta property="og:image" content="https://anamorphic-desqueeze.com/preview.jpg" />
+
+  <meta name="google-adsense-account" content="ca-pub-6348292037303976" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6BFDRLKVZK"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-6BFDRLKVZK');
+  </script>
+
+  <link rel="stylesheet" href="./style.css?v=62" />
+  <style>
+    :root {
+      --bg: #070a0c;
+      --fg: #eef7f4;
+      --muted: rgba(238, 247, 244, 0.68);
+      --cyan: #22d3ee;
+      --accent: #ff7a1a;
+      --panel: rgba(255,255,255,0.04);
+      --border: rgba(255,255,255,0.12);
+    }
+    body { margin: 0; background: var(--bg); color: var(--fg); font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    a { color: var(--cyan); }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 1.25rem 1.25rem 3rem; }
+    .site-header { border-bottom: 1px solid var(--border); background: rgba(7,10,12,0.9); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 20; }
+    .site-header__inner { max-width: 1100px; margin: 0 auto; padding: 0.9rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .brand { color: #fff; text-decoration: none; font-weight: 700; }
+    .nav a { color: rgba(255,255,255,0.75); text-decoration: none; margin-left: 0.85rem; font-size: 0.92rem; }
+    .nav a:hover, .nav a[aria-current="page"] { color: #fff; }
+    .eyebrow { color: var(--cyan); letter-spacing: 0.18em; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.75rem); line-height: 1.15; margin: 0.6rem 0 0; letter-spacing: -0.02em; }
+    h2 { font-size: 1.45rem; margin: 0 0 0.5rem; }
+    h3 { font-size: 1.15rem; margin: 0 0 0.4rem; }
+    .lead { color: var(--muted); font-size: 1.05rem; line-height: 1.6; max-width: 42rem; }
+    .soon { margin-top: 0.9rem; font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.45); font-weight: 700; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.25rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; padding: 0.7rem 1.1rem; text-decoration: none; font-size: 0.85rem; font-weight: 700; }
+    .btn-primary { background: var(--cyan); color: #041016; }
+    .btn-ghost { border: 1px solid var(--border); color: #fff; }
+    .grid3 { display: grid; gap: 0.85rem; margin: 1.5rem 0 0; }
+    @media (min-width: 800px) { .grid3 { grid-template-columns: repeat(3, 1fr); } }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 1rem 1.1rem; }
+    .card strong { display: block; margin-bottom: 0.35rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.92rem; line-height: 1.55; }
+    section.block { margin-top: 2.25rem; padding-top: 0.5rem; }
+    ol.steps, ul.check { margin: 0.8rem 0 0; padding-left: 1.2rem; color: var(--muted); line-height: 1.6; }
+    ol.steps li, ul.check li { margin: 0.45rem 0; }
+    .step-card { border: 1px solid var(--border); border-radius: 18px; padding: 1.15rem 1.2rem; margin-top: 1rem; background: rgba(255,255,255,0.03); }
+    .step-card.highlight { border-color: rgba(34,211,238,0.35); background: rgba(34,211,238,0.07); }
+    .step-label { font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; color: var(--accent); }
+    .step-card.highlight .step-label { color: var(--cyan); }
+    details.faq { border: 1px solid var(--border); border-radius: 14px; padding: 0.9rem 1rem; background: rgba(255,255,255,0.03); margin-top: 0.65rem; }
+    details.faq summary { cursor: pointer; font-weight: 700; }
+    details.faq p { color: var(--muted); line-height: 1.55; margin: 0.6rem 0 0; font-size: 0.95rem; }
+    footer.site-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: rgba(255,255,255,0.45); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/">DeSqueeze Studio</a>
+      <nav class="nav" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/guides">Guides</a>
+        <a href="/relay" aria-current="page">Relay</a>
+        <a href="/get-apps.html">Apps</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p class="eyebrow">Relay · End-user guide</p>
+    <h1>How to upload to YouTube Studio with Relay</h1>
+    <p class="lead">
+      Relay runs Google login and upload in <strong style="color:#fff">your browser on your machine</strong>.
+      Your video goes <strong style="color:#fff">directly to YouTube</strong>. Relay does not keep your video file or Google password on a server.
+    </p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#step-by-step">Read the full process</a>
+      <a class="btn btn-ghost" href="#how-it-works">How it works</a>
+    </div>
+    <p class="soon">Coming soon · Auto-post to X / LinkedIn / IG</p>
+
+    <div class="grid3" aria-label="Highlights">
+      <div class="card"><strong>On your machine</strong><p>Login and file pick happen in your browser. The video does not need to sit on a Relay server for YouTube upload.</p></div>
+      <div class="card"><strong>Google OAuth</strong><p>You authorize YouTube upload with Google. A short-lived access token stays in your browser only.</p></div>
+      <div class="card"><strong>Straight into Studio</strong><p>The clip appears on your channel. Open it in YouTube Studio to edit, schedule, or publish.</p></div>
+    </div>
+
+    <section class="block" id="how-it-works">
+      <p class="eyebrow">How it works</p>
+      <h2>What happens when you upload</h2>
+      <ol class="steps">
+        <li><strong style="color:#fff">Open Relay → YouTube</strong> on your device. The page is just the UI; your computer does the work.</li>
+        <li><strong style="color:#fff">Sign in with Google (OAuth)</strong>. Google asks permission for your channel. Relay never sees your password.</li>
+        <li><strong style="color:#fff">Token stays in your browser</strong> (localStorage) so uploads can talk to YouTube.</li>
+        <li><strong style="color:#fff">Choose a video from your disk</strong>. The file is sent from your browser directly to Google’s upload API.</li>
+        <li><strong style="color:#fff">YouTube receives the video</strong>. It shows in YouTube Studio. Optional schedule uses YouTube’s own <code>publishAt</code>.</li>
+      </ol>
+      <div class="card" style="margin-top:1rem">
+        <strong>What Relay does not store for this flow</strong>
+        <ul class="check">
+          <li>Your Google password</li>
+          <li>Your video file on a Relay server (browser → YouTube)</li>
+          <li>Long-term OAuth tokens on our backend</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block" id="step-by-step">
+      <p class="eyebrow">Step-by-step</p>
+      <h2>Complete process for the end user</h2>
+
+      <article class="step-card">
+        <p class="step-label">Step A · One-time setup</p>
+        <h3>Google Cloud (or use the Client ID your team gave you)</h3>
+        <ol class="steps">
+          <li>Open Google Cloud Console and select your project.</li>
+          <li>Enable <strong style="color:#fff">YouTube Data API v3</strong>.</li>
+          <li>Create credentials → <strong style="color:#fff">OAuth client ID</strong> → type <strong style="color:#fff">Web application</strong>.</li>
+          <li>Under Authorized JavaScript origins, add the Relay app origin (for example <code>http://localhost:3000</code> and your hosted Relay URL).</li>
+          <li>Copy the Client ID (<code>….apps.googleusercontent.com</code>).</li>
+        </ol>
+        <p class="lead" style="font-size:0.92rem;margin-top:0.8rem">Most creators only paste a Client ID their studio already configured. You do not paste Google passwords into Relay.</p>
+      </article>
+
+      <article class="step-card highlight">
+        <p class="step-label">Step B · Connect</p>
+        <h3>Sign in on your machine</h3>
+        <ol class="steps">
+          <li>Open the Relay app → <strong style="color:#fff">YouTube</strong> page (<code>/app/youtube</code> when Relay is running).</li>
+          <li>Paste the Google OAuth Client ID.</li>
+          <li>Click <strong style="color:#fff">Connect YouTube (OAuth)</strong>.</li>
+          <li>Choose the Google account that owns the YouTube channel and allow upload access.</li>
+          <li>Relay should show your channel as connected.</li>
+        </ol>
+      </article>
+
+      <article class="step-card">
+        <p class="step-label">Step C · Upload</p>
+        <h3>Push the video into YouTube Studio</h3>
+        <ol class="steps">
+          <li>Choose a video file from your computer.</li>
+          <li>Enter title and description.</li>
+          <li>Pick visibility (Private / Unlisted / Public). If you schedule, Relay uses Private + YouTube’s schedule.</li>
+          <li>Optional: set <strong style="color:#fff">Schedule in YouTube Studio</strong> — file uploads now; YouTube releases it later.</li>
+          <li>Click <strong style="color:#fff">Push to YouTube Studio</strong> and wait for the upload.</li>
+          <li>Open the video in YouTube Studio to finish thumbnails and publish settings.</li>
+        </ol>
+      </article>
+    </section>
+
+    <section class="block" id="checklist">
+      <p class="eyebrow">Checklist</p>
+      <h2>Before you click upload</h2>
+      <ul class="check">
+        <li>Signed into the correct Google / YouTube channel</li>
+        <li>Relay origin allowed on the OAuth client</li>
+        <li>YouTube Data API v3 enabled</li>
+        <li>Video file ready on your machine</li>
+        <li>Stable internet for the full upload</li>
+        <li>If scheduling: time is in the future</li>
+      </ul>
+    </section>
+
+    <section class="block" id="faq">
+      <p class="eyebrow">FAQ</p>
+      <h2>Common questions</h2>
+      <details class="faq">
+        <summary>Does Relay keep my video?</summary>
+        <p>For YouTube Studio push, the file is sent from your browser to Google. This flow does not require storing the media on a Relay server.</p>
+      </details>
+      <details class="faq">
+        <summary>Can I auto-post to X, LinkedIn, or Instagram?</summary>
+        <p><strong style="color:#fde68a">Coming soon.</strong> Those networks need a server or separate OAuth wrappers. YouTube is available now via direct OAuth upload.</p>
+      </details>
+      <details class="faq">
+        <summary>Where do I manage the video after upload?</summary>
+        <p>In <a href="https://studio.youtube.com" target="_blank" rel="noopener noreferrer">YouTube Studio</a>. Relay links you to the video’s Studio edit page when upload finishes.</p>
+      </details>
+      <details class="faq">
+        <summary>What if Google shows an origin error?</summary>
+        <p>Add your exact Relay URL (including <code>http://localhost:3000</code> for local) under Authorized JavaScript origins, wait a minute, and connect again.</p>
+      </details>
+    </section>
+
+    <div class="actions" style="margin-top:2rem">
+      <a class="btn btn-primary" href="/">Back to home</a>
+      <a class="btn btn-ghost" href="/guides">Guides</a>
+    </div>
+
+    <footer class="site-foot">
+      © 2026 DeSqueeze Studio · <a href="/privacy.html">Privacy</a>
+    </footer>
+  </main>
+</body>
+</html>
