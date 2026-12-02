@@ -1,0 +1,299 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { lucideSvg } from '../lib/lucideSvg';
+import { Check, ChevronRight, CircleAlert, Lock, MonitorSmartphone, Upload } from 'lucide';
+
+const relayAppUrl = (import.meta.env.PUBLIC_RELAY_URL || 'http://localhost:3000').replace(/\/$/, '');
+const youtubeAppUrl = `${relayAppUrl}/app/youtube`;
+
+const pageTitle = 'Relay — Upload to YouTube Studio (end-user guide) | DeSqueeze Studio';
+const pageDescription =
+	'Complete process for creators: sign in with Google OAuth on your machine and push videos straight into your YouTube Studio — without Relay storing your files or tokens on a server.';
+---
+
+<Layout title={pageTitle} description={pageDescription}>
+	<main class="min-h-dvh">
+		<SiteHeader page="relay" />
+
+		<section class="relative isolate overflow-hidden border-b border-white/10 bg-black">
+			<div class="pointer-events-none absolute inset-0" aria-hidden="true">
+				<div class="absolute inset-0 bg-[#060606]"></div>
+				<div class="absolute inset-0 opacity-40 [background:radial-gradient(70%_55%_at_70%_0%,rgba(34,211,238,0.16),transparent_58%)]"></div>
+				<div class="absolute inset-0 opacity-30 [background:radial-gradient(50%_40%_at_10%_20%,rgba(255,122,26,0.12),transparent_55%)]"></div>
+			</div>
+
+			<div class="page-shell relative z-10 py-14 md:py-20">
+				<p class="text-xs font-semibold tracking-[0.22em] text-cyan-300">RELAY · END-USER GUIDE</p>
+				<h1 class="mt-3 max-w-4xl text-balance text-3xl font-semibold tracking-tight text-white md:text-5xl">
+					How to upload to YouTube Studio with Relay
+				</h1>
+				<p class="mt-4 max-w-3xl text-pretty text-base leading-relaxed text-white/70 md:text-lg">
+					Relay runs the Google login and upload in <strong class="font-semibold text-white/90">your browser on your machine</strong>.
+					Your video goes <strong class="font-semibold text-white/90">directly to YouTube</strong>. Relay does not keep your video file
+					or Google password on a server.
+				</p>
+
+				<div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+					<a
+						class="inline-flex items-center justify-center gap-2 rounded-full bg-cyan-300 px-[18px] py-[10px] text-xs font-semibold text-black hover:brightness-105"
+						href={youtubeAppUrl}
+					>
+						Open YouTube upload in Relay
+						<span set:html={lucideSvg(ChevronRight, 'h-4 w-4', 16)} aria-hidden="true"></span>
+					</a>
+					<a
+						class="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 px-[18px] py-[10px] text-xs font-semibold text-white hover:bg-white/5"
+						href="#step-by-step"
+					>
+						Read the full process
+					</a>
+				</div>
+
+				<p class="mt-5 text-xs font-semibold uppercase tracking-[0.16em] text-white/45">
+					Coming soon · Auto-post to X / LinkedIn / IG
+				</p>
+			</div>
+		</section>
+
+		<section class="page-shell py-12 md:py-16">
+			<div class="grid gap-4 md:grid-cols-3">
+				<div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+					<span class="text-cyan-300" set:html={lucideSvg(MonitorSmartphone, 'h-5 w-5', 20)} aria-hidden="true"></span>
+					<p class="mt-3 text-sm font-semibold text-white">On your machine</p>
+					<p class="mt-2 text-sm leading-relaxed text-white/60">
+						Login and file pick happen in your browser. The video never needs to sit on Relay’s servers for YouTube upload.
+					</p>
+				</div>
+				<div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+					<span class="text-cyan-300" set:html={lucideSvg(Lock, 'h-5 w-5', 20)} aria-hidden="true"></span>
+					<p class="mt-3 text-sm font-semibold text-white">Google OAuth</p>
+					<p class="mt-2 text-sm leading-relaxed text-white/60">
+						You authorize YouTube upload with Google. A short-lived access token stays in your browser only.
+					</p>
+				</div>
+				<div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+					<span class="text-cyan-300" set:html={lucideSvg(Upload, 'h-5 w-5', 20)} aria-hidden="true"></span>
+					<p class="mt-3 text-sm font-semibold text-white">Straight into Studio</p>
+					<p class="mt-2 text-sm leading-relaxed text-white/60">
+						The file uploads to your channel. Open it in YouTube Studio to edit, schedule, or publish.
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<section id="how-it-works" class="scroll-mt-28 border-y border-white/10 bg-white/[0.02]">
+			<div class="page-shell py-12 md:py-16">
+				<p class="text-xs font-semibold tracking-[0.22em] text-cyan-300">HOW IT WORKS</p>
+				<h2 class="mt-2 text-2xl font-semibold tracking-tight text-white md:text-3xl">What happens when you upload</h2>
+
+				<ol class="mt-8 space-y-4">
+					{
+						[
+							{
+								n: '1',
+								t: 'You open Relay → YouTube on your device',
+								d: 'The page is just the UI. Your computer (or phone browser) does the work.',
+							},
+							{
+								n: '2',
+								t: 'You sign in with Google (OAuth)',
+								d: 'Google asks permission to upload to your YouTube channel. You approve. Relay never sees your Google password.',
+							},
+							{
+								n: '3',
+								t: 'Token stays in your browser',
+								d: 'A temporary access token is stored in localStorage on your machine so the next upload can talk to YouTube.',
+							},
+							{
+								n: '4',
+								t: 'You choose a video from your disk',
+								d: 'The file is read locally. For YouTube Studio push, it is sent from your browser directly to Google’s upload API.',
+							},
+							{
+								n: '5',
+								t: 'YouTube receives the video',
+								d: 'The clip appears on your channel and in YouTube Studio. Optional schedule uses YouTube’s own publishAt time.',
+							},
+						].map((step) => (
+							<li class="flex gap-4 rounded-2xl border border-white/10 bg-black/30 p-5">
+								<span class="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-cyan-400/30 bg-cyan-400/10 text-sm font-bold text-cyan-200">
+									{step.n}
+								</span>
+								<div>
+									<p class="font-semibold text-white">{step.t}</p>
+									<p class="mt-1 text-sm leading-relaxed text-white/65">{step.d}</p>
+								</div>
+							</li>
+						))
+					}
+				</ol>
+
+				<div class="mt-8 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+					<p class="text-sm font-semibold text-white">What Relay does <span class="text-white/50">not</span> store for this flow</p>
+					<ul class="mt-3 space-y-2 text-sm text-white/65">
+						<li class="flex gap-2">
+							<span class="mt-0.5 text-cyan-300" set:html={lucideSvg(Check, 'h-4 w-4', 16)} aria-hidden="true"></span>
+							Your Google password
+						</li>
+						<li class="flex gap-2">
+							<span class="mt-0.5 text-cyan-300" set:html={lucideSvg(Check, 'h-4 w-4', 16)} aria-hidden="true"></span>
+							Your video file on a Relay server (browser → YouTube)
+						</li>
+						<li class="flex gap-2">
+							<span class="mt-0.5 text-cyan-300" set:html={lucideSvg(Check, 'h-4 w-4', 16)} aria-hidden="true"></span>
+							Long-term cloud copies of your OAuth token on our backend
+						</li>
+					</ul>
+				</div>
+			</div>
+		</section>
+
+		<section id="step-by-step" class="scroll-mt-28 page-shell py-12 md:py-16">
+			<p class="text-xs font-semibold tracking-[0.22em] text-cyan-300">STEP-BY-STEP</p>
+			<h2 class="mt-2 text-2xl font-semibold tracking-tight text-white md:text-3xl">Complete process for the end user</h2>
+			<p class="mt-3 max-w-2xl text-sm leading-relaxed text-white/65">
+				Follow these steps once your creator/admin has shared a Google OAuth Client ID (or you created one for your own channel).
+			</p>
+
+			<div class="mt-10 space-y-8">
+				<article class="rounded-3xl border border-white/10 bg-white/[0.03] p-6 md:p-8">
+					<p class="text-xs font-semibold tracking-[0.18em] text-[#FF7A1A]">STEP A · ONE-TIME SETUP</p>
+					<h3 class="mt-2 text-xl font-semibold text-white">Google Cloud (or use the Client ID your team gave you)</h3>
+					<ol class="mt-4 list-decimal space-y-3 pl-5 text-sm leading-relaxed text-white/70">
+						<li>Open Google Cloud Console and select your project.</li>
+						<li>Enable <strong class="text-white/90">YouTube Data API v3</strong>.</li>
+						<li>Create credentials → <strong class="text-white/90">OAuth client ID</strong> → application type <strong class="text-white/90">Web application</strong>.</li>
+						<li>
+							Under <strong class="text-white/90">Authorized JavaScript origins</strong>, add the Relay app origin, for example:
+							<code class="rounded bg-white/10 px-1.5 py-0.5 text-cyan-200">http://localhost:3000</code>
+							and your production Relay URL when hosted.
+						</li>
+						<li>Copy the Client ID (looks like <code class="text-cyan-200">….apps.googleusercontent.com</code>).</li>
+					</ol>
+					<p class="mt-4 flex gap-2 text-sm text-white/55">
+						<span class="mt-0.5 shrink-0 text-amber-300" set:html={lucideSvg(CircleAlert, 'h-4 w-4', 16)} aria-hidden="true"></span>
+						Most creators only paste a Client ID their studio already configured. You do not paste secrets or API keys into Relay for this flow.
+					</p>
+				</article>
+
+				<article class="rounded-3xl border border-cyan-500/25 bg-cyan-500/[0.06] p-6 md:p-8">
+					<p class="text-xs font-semibold tracking-[0.18em] text-cyan-300">STEP B · CONNECT</p>
+					<h3 class="mt-2 text-xl font-semibold text-white">Sign in on your machine</h3>
+					<ol class="mt-4 list-decimal space-y-3 pl-5 text-sm leading-relaxed text-white/75">
+						<li>
+							Open
+							<a class="font-semibold text-cyan-200 underline-offset-2 hover:underline" href={youtubeAppUrl}>Relay → YouTube</a>.
+						</li>
+						<li>Paste the Google OAuth Client ID into the field (saved in your browser).</li>
+						<li>Click <strong class="text-white">Connect YouTube (OAuth)</strong>.</li>
+						<li>In the Google window, choose the Google account that owns the YouTube channel.</li>
+						<li>Allow upload access when Google asks.</li>
+						<li>Relay should show your channel name as connected.</li>
+					</ol>
+				</article>
+
+				<article class="rounded-3xl border border-white/10 bg-white/[0.03] p-6 md:p-8">
+					<p class="text-xs font-semibold tracking-[0.18em] text-[#FF7A1A]">STEP C · UPLOAD</p>
+					<h3 class="mt-2 text-xl font-semibold text-white">Push the video into YouTube Studio</h3>
+					<ol class="mt-4 list-decimal space-y-3 pl-5 text-sm leading-relaxed text-white/70">
+						<li>Click choose file and select a video from your computer.</li>
+						<li>Enter <strong class="text-white/90">title</strong> and <strong class="text-white/90">description</strong>.</li>
+						<li>Pick visibility: Private, Unlisted, or Public (if you set a schedule, Relay uses Private + YouTube’s schedule).</li>
+						<li>
+							Optional: set <strong class="text-white/90">Schedule in YouTube Studio</strong>. The file uploads now; YouTube releases it at that
+							time.
+						</li>
+						<li>Click <strong class="text-white/90">Push to YouTube Studio</strong> and wait for the upload to finish on your connection.</li>
+						<li>Click <strong class="text-white/90">Open in YouTube Studio</strong> to edit thumbnails, checks, and publish settings.</li>
+					</ol>
+					<a
+						class="mt-6 inline-flex items-center gap-2 rounded-full bg-cyan-300 px-5 py-2.5 text-sm font-semibold text-black hover:brightness-105"
+						href={youtubeAppUrl}
+					>
+						Start upload in Relay
+						<span set:html={lucideSvg(ChevronRight, 'h-4 w-4', 16)} aria-hidden="true"></span>
+					</a>
+				</article>
+			</div>
+		</section>
+
+		<section id="checklist" class="scroll-mt-28 border-t border-white/10 bg-white/[0.02]">
+			<div class="page-shell py-12 md:py-16">
+				<p class="text-xs font-semibold tracking-[0.22em] text-cyan-300">CHECKLIST</p>
+				<h2 class="mt-2 text-2xl font-semibold text-white">Before you click upload</h2>
+				<ul class="mt-6 grid gap-3 md:grid-cols-2">
+					{
+						[
+							'You are signed into the correct Google / YouTube channel',
+							'JavaScript origin for Relay is allowed on the OAuth client',
+							'YouTube Data API v3 is enabled on that Google project',
+							'Video file is on your machine and ready to select',
+							'Stable internet for the full upload',
+							'If scheduling: time is in the future (YouTube publishAt)',
+						].map((item) => (
+							<li class="flex gap-3 rounded-xl border border-white/10 bg-black/25 px-4 py-3 text-sm text-white/75">
+								<span class="mt-0.5 shrink-0 text-cyan-300" set:html={lucideSvg(Check, 'h-4 w-4', 16)} aria-hidden="true"></span>
+								{item}
+							</li>
+						))
+					}
+				</ul>
+			</div>
+		</section>
+
+		<section id="faq" class="scroll-mt-28 page-shell py-12 md:py-16">
+			<p class="text-xs font-semibold tracking-[0.22em] text-cyan-300">FAQ</p>
+			<h2 class="mt-2 text-2xl font-semibold text-white">Common questions</h2>
+			<div class="mt-8 space-y-4">
+				<details class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+					<summary class="cursor-pointer font-semibold text-white">Does Relay keep my video?</summary>
+					<p class="mt-3 text-sm leading-relaxed text-white/65">
+						For YouTube Studio push, the file is sent from your browser to Google. Relay’s YouTube flow is designed so the upload does not
+						require storing the media on a Relay server.
+					</p>
+				</details>
+				<details class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+					<summary class="cursor-pointer font-semibold text-white">Can I auto-post to X, LinkedIn, or Instagram?</summary>
+					<p class="mt-3 text-sm leading-relaxed text-white/65">
+						<strong class="text-amber-200/90">Coming soon.</strong> Those networks need a server or separate OAuth wrappers for safe
+						auto-post. YouTube is available now via direct OAuth upload.
+					</p>
+				</details>
+				<details class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+					<summary class="cursor-pointer font-semibold text-white">Where do I manage the video after upload?</summary>
+					<p class="mt-3 text-sm leading-relaxed text-white/65">
+						In <a class="text-cyan-300 hover:underline" href="https://studio.youtube.com" target="_blank" rel="noopener noreferrer">YouTube Studio</a>
+						— Relay links you to the video’s Studio edit page when the upload finishes.
+					</p>
+				</details>
+				<details class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+					<summary class="cursor-pointer font-semibold text-white">What if Google shows an origin / redirect error?</summary>
+					<p class="mt-3 text-sm leading-relaxed text-white/65">
+						Add your exact Relay URL (including <code class="text-cyan-200">http://localhost:3000</code> for local) under Authorized JavaScript
+						origins on the OAuth Web client, wait a minute, and try Connect again.
+					</p>
+				</details>
+			</div>
+
+			<div class="mt-10 flex flex-col gap-3 sm:flex-row">
+				<a
+					class="inline-flex items-center justify-center gap-2 rounded-full bg-cyan-300 px-5 py-3 text-sm font-semibold text-black hover:brightness-105"
+					href={youtubeAppUrl}
+				>
+					Open Relay YouTube upload
+					<span set:html={lucideSvg(ChevronRight, 'h-4 w-4', 16)} aria-hidden="true"></span>
+				</a>
+				<a
+					class="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 px-5 py-3 text-sm font-semibold text-white hover:bg-white/5"
+					href="/"
+				>
+					Back to home
+				</a>
+			</div>
+		</section>
+
+		<SiteFooter />
+	</main>
+</Layout>

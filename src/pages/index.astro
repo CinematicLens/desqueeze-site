@@ -116,9 +116,6 @@ const filmSuiteHeroBgSrc = '/images/film-suite-hero-bg.png';
 const suiteDemoPrimaryMp4 = '/film-suite-reel.mp4';
 const suiteDemoFallbackMp4 = 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
 
-/** Relay social scheduler app (Postiz-style). Override with PUBLIC_RELAY_URL when hosted. */
-const relayAppUrl = (import.meta.env.PUBLIC_RELAY_URL || 'http://localhost:3000').replace(/\/$/, '');
-
 const startHereCardBase =
 	'group flex min-h-[3.75rem] items-center gap-3 rounded-2xl border px-3.5 py-2.5 transition hover:border-white/25 hover:bg-white/[0.04] sm:min-h-[4rem] sm:gap-4 sm:px-4 sm:py-3 md:px-5';
 
@@ -275,7 +272,7 @@ const filmStudioScreenshots = loadFilmStudioScreenshots();
 							<span class="text-white/40 group-hover:text-white/70" set:html={lucideSvg(ChevronRight, 'h-5 w-5 shrink-0', 20)} aria-hidden="true"></span>
 						</a>
 						<a
-							href={`${relayAppUrl}/app`}
+							href="/relay"
 							class={`${startHereCardBase} border-cyan-500/25 bg-cyan-500/[0.07]`}
 							data-testid="hero-option-relay"
 						>
@@ -528,8 +525,8 @@ const filmStudioScreenshots = loadFilmStudioScreenshots();
 								</div>
 
 								<div class="mt-5 h-px w-full bg-white/10"></div>
-								<a class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 hover:text-cyan-200" href={`${relayAppUrl}/app`}>
-									Open Relay
+								<a class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 hover:text-cyan-200" href="/relay">
+									How to upload with Relay
 									<span set:html={lucideSvg(ChevronRight, 'h-4 w-4', 16)} aria-hidden="true"></span>
 								</a>
 							</div>

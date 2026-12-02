@@ -1,5 +1,4 @@
 ---
-const relayAppUrl = (import.meta.env.PUBLIC_RELAY_URL || 'http://localhost:3000').replace(/\/$/, '');
 ---
 
 <div class="page-shell pb-10 pt-12 md:pb-14 md:pt-16">
@@ -73,7 +72,7 @@ const relayAppUrl = (import.meta.env.PUBLIC_RELAY_URL || 'http://localhost:3000'
 					<ul class="mt-4 space-y-2.5 text-sm">
 						<li><a class="text-white/60 transition hover:text-white" href="/#suite-apps">FilmStudio</a></li>
 						<li><a class="text-white/60 transition hover:text-white" href="/#suite-apps">Anamorphic Desqueezer</a></li>
-						<li><a class="text-white/60 transition hover:text-white" href={`${relayAppUrl}/app`}>Relay</a></li>
+						<li><a class="text-white/60 transition hover:text-white" href="/relay">Relay</a></li>
 						<li><a class="text-white/60 transition hover:text-white" href="/#suite-apps">CineLut Live Grade</a></li>
 						<li><a class="text-white/60 transition hover:text-white" href="/#suite-apps">MediaUtility</a></li>
 						<li><a class="text-white/60 transition hover:text-white" href="/#suite-apps">All Apps</a></li>
