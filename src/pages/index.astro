@@ -12,6 +12,7 @@ import {
 	Activity,
 	Award,
 	Box,
+	CalendarClock,
 	Camera,
 	Check,
 	ChevronRight,
@@ -271,6 +272,18 @@ const filmStudioScreenshots = loadFilmStudioScreenshots();
 							<span class="text-white/40 group-hover:text-white/70" set:html={lucideSvg(ChevronRight, 'h-5 w-5 shrink-0', 20)} aria-hidden="true"></span>
 						</a>
 						<a
+							href="/#relay"
+							class={`${startHereCardBase} border-cyan-500/25 bg-cyan-500/[0.07]`}
+							data-testid="hero-option-relay"
+						>
+							<span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-300" set:html={lucideSvg(CalendarClock, 'h-5 w-5', 20)} aria-hidden="true"></span>
+							<span class="min-w-0 flex-1">
+								<span class="block text-xs text-white/65">Plan the day</span>
+								<span class="block text-sm font-semibold text-cyan-300">Relay</span>
+							</span>
+							<span class="text-white/40 group-hover:text-white/70" set:html={lucideSvg(ChevronRight, 'h-5 w-5 shrink-0', 20)} aria-hidden="true"></span>
+						</a>
+						<a
 							href="/products#filmstudio"
 							class={`${startHereCardBase} min-h-0 min-w-0 flex-1 border-[rgba(255,122,26,0.28)] bg-[rgba(255,122,26,0.08)]`}
 						>
@@ -475,6 +488,52 @@ const filmStudioScreenshots = loadFilmStudioScreenshots();
 								loading="lazy"
 								decoding="async"
 							/>
+						</div>
+
+						<!-- Relay (scheduler) -->
+						<div
+							id="relay"
+							class="relative flex-1 scroll-mt-28 overflow-hidden rounded-2xl border border-cyan-500/30 bg-[linear-gradient(180deg,rgba(34,211,238,0.08),rgba(0,0,0,0.2))] p-5 shadow-[0_0_0_1px_rgba(34,211,238,0.08),0_18px_60px_rgba(0,0,0,0.55)]"
+						>
+							<div class="pointer-events-none absolute inset-0 opacity-60 [background:radial-gradient(55%_55%_at_20%_18%,rgba(34,211,238,0.16),transparent_62%)]" aria-hidden="true"></div>
+							<div class="relative flex h-full flex-col">
+								<div class="flex-1">
+									<div class="flex items-start gap-4">
+										<div class="grid h-12 w-12 place-items-center overflow-hidden rounded-2xl border border-cyan-500/30 bg-black/40 text-cyan-300">
+											<span set:html={lucideSvg(CalendarClock, 'h-6 w-6', 24)} aria-hidden="true"></span>
+										</div>
+										<div class="min-w-0 pt-0.5">
+											<p class="text-xl font-semibold tracking-tight text-white">Relay</p>
+											<p class="mt-1 text-sm text-white/60">Schedule call times &amp; crew handoffs.</p>
+										</div>
+									</div>
+
+									<ul class="mt-5 space-y-2.5 text-sm text-white/75">
+										<li class="flex items-center gap-2.5">
+											<span class="text-cyan-300" set:html={lucideSvg(Check, 'h-4 w-4', 16)} aria-hidden="true"></span>
+											<span>Day-out-of-days style planning</span>
+										</li>
+										<li class="flex items-center gap-2.5">
+											<span class="text-cyan-300" set:html={lucideSvg(Check, 'h-4 w-4', 16)} aria-hidden="true"></span>
+											<span>Clear call times for every role</span>
+										</li>
+										<li class="flex items-center gap-2.5">
+											<span class="text-cyan-300" set:html={lucideSvg(Check, 'h-4 w-4', 16)} aria-hidden="true"></span>
+											<span>Keep the set moving on schedule</span>
+										</li>
+									</ul>
+								</div>
+
+								<div class="mt-5 h-px w-full bg-white/10"></div>
+								<a class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 hover:text-cyan-200" href="#suite-apps">
+									Learn more
+									<span set:html={lucideSvg(ChevronRight, 'h-4 w-4', 16)} aria-hidden="true"></span>
+								</a>
+							</div>
+						</div>
+
+						<div class="hidden shrink-0 items-center justify-center text-white/20 lg:flex" aria-hidden="true">
+							<span set:html={lucideSvg(ChevronRight, 'h-6 w-6', 24)}></span>
 						</div>
 
 						<!-- FilmStudio -->
