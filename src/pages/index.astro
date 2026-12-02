@@ -116,6 +116,9 @@ const filmSuiteHeroBgSrc = '/images/film-suite-hero-bg.png';
 const suiteDemoPrimaryMp4 = '/film-suite-reel.mp4';
 const suiteDemoFallbackMp4 = 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
 
+/** Relay social scheduler app (Postiz-style). Override with PUBLIC_RELAY_URL when hosted. */
+const relayAppUrl = (import.meta.env.PUBLIC_RELAY_URL || 'http://localhost:3000').replace(/\/$/, '');
+
 const startHereCardBase =
 	'group flex min-h-[3.75rem] items-center gap-3 rounded-2xl border px-3.5 py-2.5 transition hover:border-white/25 hover:bg-white/[0.04] sm:min-h-[4rem] sm:gap-4 sm:px-4 sm:py-3 md:px-5';
 
@@ -272,13 +275,13 @@ const filmStudioScreenshots = loadFilmStudioScreenshots();
 							<span class="text-white/40 group-hover:text-white/70" set:html={lucideSvg(ChevronRight, 'h-5 w-5 shrink-0', 20)} aria-hidden="true"></span>
 						</a>
 						<a
-							href="/#relay"
+							href={`${relayAppUrl}/app`}
 							class={`${startHereCardBase} border-cyan-500/25 bg-cyan-500/[0.07]`}
 							data-testid="hero-option-relay"
 						>
 							<span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-300" set:html={lucideSvg(CalendarClock, 'h-5 w-5', 20)} aria-hidden="true"></span>
 							<span class="min-w-0 flex-1">
-								<span class="block text-xs text-white/65">Plan the day</span>
+								<span class="block text-xs text-white/65">Schedule social</span>
 								<span class="block text-sm font-semibold text-cyan-300">Relay</span>
 							</span>
 							<span class="text-white/40 group-hover:text-white/70" set:html={lucideSvg(ChevronRight, 'h-5 w-5 shrink-0', 20)} aria-hidden="true"></span>
@@ -504,29 +507,29 @@ const filmStudioScreenshots = loadFilmStudioScreenshots();
 										</div>
 										<div class="min-w-0 pt-0.5">
 											<p class="text-xl font-semibold tracking-tight text-white">Relay</p>
-											<p class="mt-1 text-sm text-white/60">Schedule call times &amp; crew handoffs.</p>
+											<p class="mt-1 text-sm text-white/60">Social scheduler — compose &amp; post everywhere.</p>
 										</div>
 									</div>
 
 									<ul class="mt-5 space-y-2.5 text-sm text-white/75">
 										<li class="flex items-center gap-2.5">
 											<span class="text-cyan-300" set:html={lucideSvg(Check, 'h-4 w-4', 16)} aria-hidden="true"></span>
-											<span>Day-out-of-days style planning</span>
+											<span>Calendar queue like Postiz</span>
 										</li>
 										<li class="flex items-center gap-2.5">
 											<span class="text-cyan-300" set:html={lucideSvg(Check, 'h-4 w-4', 16)} aria-hidden="true"></span>
-											<span>Clear call times for every role</span>
+											<span>Cross-post X, LinkedIn, IG &amp; more</span>
 										</li>
 										<li class="flex items-center gap-2.5">
 											<span class="text-cyan-300" set:html={lucideSvg(Check, 'h-4 w-4', 16)} aria-hidden="true"></span>
-											<span>Keep the set moving on schedule</span>
+											<span>Draft, schedule, or publish now</span>
 										</li>
 									</ul>
 								</div>
 
 								<div class="mt-5 h-px w-full bg-white/10"></div>
-								<a class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 hover:text-cyan-200" href="#suite-apps">
-									Learn more
+								<a class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 hover:text-cyan-200" href={`${relayAppUrl}/app`}>
+									Open Relay
 									<span set:html={lucideSvg(ChevronRight, 'h-4 w-4', 16)} aria-hidden="true"></span>
 								</a>
 							</div>
