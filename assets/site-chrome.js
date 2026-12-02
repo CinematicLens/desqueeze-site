@@ -124,6 +124,7 @@
   var SITE_NAV = [
     { id: 'anamorphic', label: 'Anamorphic', href: '/anamorphic.html' },
     { id: 'get-apps', label: 'Get apps', href: '/get-apps.html' },
+    { id: 'relay', label: 'Relay', href: '/relay', title: 'Relay · YouTube Studio OAuth upload' },
     { id: 'acam', label: 'ACam', href: '/acamviewfinder.html', title: 'ACamViewfinder · focus / diopter' },
     { id: 'light-cine', label: 'Light Cine', href: '/light-cine.html', title: 'Light Cine · expose & light' },
     { id: 'cinema-monitor', label: 'CineMonitor', href: '/cinemonitor.html' },
@@ -147,6 +148,7 @@
     '/sirui-anamorphic-desqueeze.html': 'anamorphic',
     '/cinemascope-export-online.html': 'anamorphic',
     '/get-apps.html': 'get-apps',
+    '/relay.html': 'relay',
     '/cinelutlivegrade.html': 'livegrade',
     '/mediautility.html': 'utilities',
     '/photo-editing.html': 'photos',
