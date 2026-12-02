@@ -9,7 +9,7 @@
 
   <title>How to Upload to YouTube Studio with Relay (OAuth Guide) | DeSqueeze Studio</title>
   <meta name="description" content="Step-by-step Relay guide: Google OAuth URLs, authorized JavaScript origins, and upload straight into YouTube Studio from your browser. Integrated with DeSqueeze Studio." />
-  <meta name="keywords" content="Relay YouTube OAuth, Google Cloud Console OAuth client, authorized JavaScript origins localhost:3000, YouTube Data API v3, upload to YouTube Studio, DeSqueeze Studio Relay, anamorphic-desqueeze.com/relay" />
+  <meta name="keywords" content="Relay YouTube OAuth, Google Cloud Console OAuth client, authorized JavaScript origins, YouTube Data API v3, upload to YouTube Studio, DeSqueeze Studio Relay, anamorphic-desqueeze.com/relay" />
   <meta name="robots" content="index,follow,max-image-preview:large" />
   <meta name="author" content="DeSqueeze Studio" />
   <link rel="canonical" href="https://anamorphic-desqueeze.com/relay" />
@@ -41,7 +41,7 @@
     "isPartOf": { "@type": "WebSite", "name": "DeSqueeze Studio", "url": "https://anamorphic-desqueeze.com/" },
     "step": [
       { "@type": "HowToStep", "name": "Open Google Cloud Console", "url": "https://console.cloud.google.com/", "text": "Enable YouTube Data API v3 and create a Web OAuth client." },
-      { "@type": "HowToStep", "name": "Add Authorized JavaScript origins", "text": "Add http://localhost:3000 and your hosted Relay origin to the OAuth client." },
+      { "@type": "HowToStep", "name": "Add Authorized JavaScript origins", "text": "Add https://anamorphic-desqueeze.com as an Authorized JavaScript origin on the OAuth client." },
       { "@type": "HowToStep", "name": "Connect in Relay and upload", "text": "Open Relay YouTube page, authorize Google, upload; manage in YouTube Studio." }
     ]
   }
@@ -56,7 +56,7 @@
         "name": "Which OAuth URLs do I need for Relay?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Google Cloud Console (https://console.cloud.google.com/), YouTube Data API v3, Authorized JavaScript origins such as http://localhost:3000, then YouTube Studio (https://studio.youtube.com/) after upload."
+          "text": "Google Cloud Console (https://console.cloud.google.com/), YouTube Data API v3, Authorized JavaScript origin https://anamorphic-desqueeze.com, then YouTube Studio (https://studio.youtube.com/) after upload."
         }
       },
       {
@@ -236,14 +236,9 @@
               <span class="note">Create OAuth client ID → application type <strong>Web application</strong>.</span>
             </li>
             <li>
-              <span class="label">Authorized JavaScript origin (local Relay app)</span>
-              <code class="url">http://localhost:3000</code>
-              <span class="note">Paste exactly under Authorized JavaScript origins (no path, no trailing slash issues).</span>
-            </li>
-            <li>
-              <span class="label">Authorized JavaScript origin (this website)</span>
+              <span class="label">Authorized JavaScript origin</span>
               <code class="url">https://anamorphic-desqueeze.com</code>
-              <span class="note">Add if you host Relay on this domain later. Add any staging HTTPS origin the same way.</span>
+              <span class="note">Paste exactly under Authorized JavaScript origins (HTTPS origin only — no path).</span>
             </li>
             <li>
               <span class="label">Relay guide on this site</span>
@@ -251,9 +246,9 @@
               <span class="note">Share this page with your team / end users.</span>
             </li>
             <li>
-              <span class="label">Relay YouTube upload screen (app)</span>
-              <code class="url">http://localhost:3000/app/youtube</code>
-              <span class="note">When Relay is running locally: Connect YouTube (OAuth) → Push to Studio.</span>
+              <span class="label">Relay YouTube upload</span>
+              <a class="url" href="https://anamorphic-desqueeze.com/relay#step-by-step">https://anamorphic-desqueeze.com/relay#step-by-step</a>
+              <span class="note">Connect YouTube (OAuth) → Push to Studio from Relay.</span>
             </li>
             <li>
               <span class="label">YouTube Studio (after upload)</span>
@@ -291,8 +286,8 @@
         <h3>From zero to Studio</h3>
         <ol class="relay-steps">
           <li>Open <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener noreferrer">YouTube Data API library</a> → Enable.</li>
-          <li>Open <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener noreferrer">Credentials</a> → Web client → add <code>http://localhost:3000</code>.</li>
-          <li>Run Relay → open <code>http://localhost:3000/app/youtube</code>.</li>
+          <li>Open <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener noreferrer">Credentials</a> → Web client → add <code>https://anamorphic-desqueeze.com</code>.</li>
+          <li>Open <a href="https://anamorphic-desqueeze.com/relay">Relay</a> and follow Connect YouTube (OAuth).</li>
           <li>Connect → choose channel → Push to YouTube Studio.</li>
           <li>Confirm in <a href="https://studio.youtube.com/" target="_blank" rel="noopener noreferrer">studio.youtube.com</a>.</li>
         </ol>
