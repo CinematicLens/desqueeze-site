@@ -5,8 +5,11 @@ import SiteFooter from '../components/SiteFooter.astro';
 import { lucideSvg } from '../lib/lucideSvg';
 import { Check, ChevronRight, CircleAlert, Lock, MonitorSmartphone, Upload } from 'lucide';
 
-const relayAppUrl = (import.meta.env.PUBLIC_RELAY_URL || 'http://localhost:3000').replace(/\/$/, '');
-const youtubeAppUrl = `${relayAppUrl}/app/youtube`;
+const siteOrigin = 'https://anamorphic-desqueeze.com';
+const relayAppUrl = (import.meta.env.PUBLIC_RELAY_URL || siteOrigin).replace(/\/$/, '');
+const youtubeAppUrl = import.meta.env.PUBLIC_RELAY_URL
+	? `${relayAppUrl}/app/youtube`
+	: `${siteOrigin}/relay`;
 
 const pageTitle = 'How to Upload to YouTube Studio with Relay (OAuth Guide) | DeSqueeze Studio';
 const pageDescription =
@@ -93,16 +96,10 @@ const pageKeywords =
 								note: 'Create OAuth client ID → application type Web application.',
 							},
 							{
-								label: 'Authorized JavaScript origin (local Relay app)',
-								url: relayAppUrl,
+								label: 'Authorized JavaScript origin',
+								url: siteOrigin,
 								href: null,
-								note: 'Paste exactly under Authorized JavaScript origins (no path).',
-							},
-							{
-								label: 'Authorized JavaScript origin (this website)',
-								url: 'https://anamorphic-desqueeze.com',
-								href: null,
-								note: 'Add if you host Relay on this domain later. Add staging HTTPS origins the same way.',
+								note: 'Paste exactly under Authorized JavaScript origins (HTTPS origin only — no path).',
 							},
 							{
 								label: 'Relay guide on this site',
@@ -111,7 +108,7 @@ const pageKeywords =
 								note: 'Share this page with your team / end users.',
 							},
 							{
-								label: 'Relay YouTube upload screen (app)',
+								label: 'Relay YouTube upload',
 								url: youtubeAppUrl,
 								href: youtubeAppUrl,
 								note: 'Connect YouTube (OAuth) → Push to Studio.',
@@ -266,9 +263,8 @@ const pageKeywords =
 						<li>Enable <strong class="text-white/90">YouTube Data API v3</strong>.</li>
 						<li>Create credentials → <strong class="text-white/90">OAuth client ID</strong> → application type <strong class="text-white/90">Web application</strong>.</li>
 						<li>
-							Under <strong class="text-white/90">Authorized JavaScript origins</strong>, add the Relay app origin, for example:
-							<code class="rounded bg-white/10 px-1.5 py-0.5 text-cyan-200">http://localhost:3000</code>
-							and your production Relay URL when hosted.
+							Under <strong class="text-white/90">Authorized JavaScript origins</strong>, add:
+							<code class="rounded bg-white/10 px-1.5 py-0.5 text-cyan-200">https://anamorphic-desqueeze.com</code>
 						</li>
 						<li>Copy the Client ID (looks like <code class="text-cyan-200">….apps.googleusercontent.com</code>).</li>
 					</ol>
@@ -371,7 +367,7 @@ const pageKeywords =
 				<details class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
 					<summary class="cursor-pointer font-semibold text-white">What if Google shows an origin / redirect error?</summary>
 					<p class="mt-3 text-sm leading-relaxed text-white/65">
-						Add your exact Relay URL (including <code class="text-cyan-200">http://localhost:3000</code> for local) under Authorized JavaScript
+						Add <code class="text-cyan-200">https://anamorphic-desqueeze.com</code> under Authorized JavaScript
 						origins on the OAuth Web client, wait a minute, and try Connect again.
 					</p>
 				</details>
