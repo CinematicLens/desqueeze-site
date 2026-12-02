@@ -59,8 +59,106 @@ const pageKeywords =
 			</div>
 		</section>
 
-		<section class="page-shell py-12 md:py-16">
-			<div class="grid gap-4 md:grid-cols-3">
+		<section id="oauth-urls" class="scroll-mt-28 page-shell py-12 md:py-16">
+			<p class="text-xs font-semibold tracking-[0.22em] text-cyan-300">APP OAUTH URLS</p>
+			<h2 class="mt-2 text-2xl font-semibold tracking-tight text-white md:text-3xl">Highlight these Google + YouTube links</h2>
+			<p class="mt-3 max-w-2xl text-sm leading-relaxed text-white/65">
+				Wrong origins are the #1 reason Connect fails. Use a Web application OAuth client and add every origin where Relay runs.
+			</p>
+
+			<div class="mt-8 overflow-hidden rounded-3xl border border-cyan-400/30 bg-gradient-to-br from-cyan-500/10 via-white/[0.03] to-transparent">
+				<div class="border-b border-cyan-400/20 px-6 py-4 md:px-8">
+					<p class="text-sm font-semibold text-cyan-100">Required Google + YouTube links</p>
+					<p class="mt-1 text-xs text-white/55">Copy into Google Cloud / your team checklist.</p>
+				</div>
+				<ul class="divide-y divide-white/10">
+					{
+						[
+							{
+								label: 'Google Cloud Console',
+								url: 'https://console.cloud.google.com/',
+								href: 'https://console.cloud.google.com/',
+								note: 'Create/select project → APIs & Services.',
+							},
+							{
+								label: 'Enable API',
+								url: 'https://console.cloud.google.com/apis/library/youtube.googleapis.com',
+								href: 'https://console.cloud.google.com/apis/library/youtube.googleapis.com',
+								note: 'Enable YouTube Data API v3.',
+							},
+							{
+								label: 'OAuth credentials',
+								url: 'https://console.cloud.google.com/apis/credentials',
+								href: 'https://console.cloud.google.com/apis/credentials',
+								note: 'Create OAuth client ID → application type Web application.',
+							},
+							{
+								label: 'Authorized JavaScript origin (local Relay app)',
+								url: relayAppUrl,
+								href: null,
+								note: 'Paste exactly under Authorized JavaScript origins (no path).',
+							},
+							{
+								label: 'Authorized JavaScript origin (this website)',
+								url: 'https://anamorphic-desqueeze.com',
+								href: null,
+								note: 'Add if you host Relay on this domain later. Add staging HTTPS origins the same way.',
+							},
+							{
+								label: 'Relay guide on this site',
+								url: 'https://anamorphic-desqueeze.com/relay',
+								href: 'https://anamorphic-desqueeze.com/relay',
+								note: 'Share this page with your team / end users.',
+							},
+							{
+								label: 'Relay YouTube upload screen (app)',
+								url: youtubeAppUrl,
+								href: youtubeAppUrl,
+								note: 'Connect YouTube (OAuth) → Push to Studio.',
+							},
+							{
+								label: 'YouTube Studio (after upload)',
+								url: 'https://studio.youtube.com/',
+								href: 'https://studio.youtube.com/',
+								note: 'Manage title, thumbnail, checks, schedule. Video lives on your channel.',
+							},
+							{
+								label: 'Google Privacy (OAuth / YouTube)',
+								url: 'https://policies.google.com/privacy',
+								href: 'https://policies.google.com/privacy',
+								note: 'Applies to Google sign-in and content on your YouTube account.',
+							},
+							{
+								label: 'DeSqueeze Privacy (Relay section)',
+								url: 'https://anamorphic-desqueeze.com/privacy.html',
+								href: '/privacy',
+								note: 'We do not store your Google password or keep YouTube upload files on our server for this flow.',
+							},
+						].map((row) => (
+							<li class="px-6 py-4 md:px-8">
+								<p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/45">{row.label}</p>
+								{
+									row.href ? (
+										<a
+											class="mt-1 block break-all font-mono text-sm font-semibold text-cyan-200 underline-offset-2 hover:underline"
+											href={row.href}
+											target={row.href.startsWith('http') ? '_blank' : undefined}
+											rel={row.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+										>
+											{row.url}
+										</a>
+									) : (
+										<code class="mt-1 block break-all font-mono text-sm font-semibold text-cyan-200">{row.url}</code>
+									)
+								}
+								<p class="mt-1 text-sm text-white/55">{row.note}</p>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+
+			<div class="mt-8 grid gap-4 md:grid-cols-3">
 				<div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
 					<span class="text-cyan-300" set:html={lucideSvg(MonitorSmartphone, 'h-5 w-5', 20)} aria-hidden="true"></span>
 					<p class="mt-3 text-sm font-semibold text-white">On your machine</p>
