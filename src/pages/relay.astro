@@ -8,12 +8,14 @@ import { Check, ChevronRight, CircleAlert, Lock, MonitorSmartphone, Upload } fro
 const relayAppUrl = (import.meta.env.PUBLIC_RELAY_URL || 'http://localhost:3000').replace(/\/$/, '');
 const youtubeAppUrl = `${relayAppUrl}/app/youtube`;
 
-const pageTitle = 'Relay — Upload to YouTube Studio (end-user guide) | DeSqueeze Studio';
+const pageTitle = 'How to Upload to YouTube Studio with Relay (OAuth Guide) | DeSqueeze Studio';
 const pageDescription =
-	'Complete process for creators: sign in with Google OAuth on your machine and push videos straight into your YouTube Studio — without Relay storing your files or tokens on a server.';
+	'Step-by-step: upload videos to YouTube Studio with Relay using Google OAuth on your device. No server-side video storage. Coming soon: X, LinkedIn, Instagram auto-post.';
+const pageKeywords =
+	'upload to YouTube Studio, YouTube OAuth upload, Relay DeSqueeze, schedule YouTube video, Google OAuth YouTube Data API, filmmaker YouTube upload guide';
 ---
 
-<Layout title={pageTitle} description={pageDescription}>
+<Layout title={pageTitle} description={pageDescription} keywords={pageKeywords}>
 	<main class="min-h-dvh">
 		<SiteHeader page="relay" />
 
