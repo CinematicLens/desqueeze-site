@@ -7,16 +7,69 @@
   <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
 
-  <title>Relay — Upload to YouTube Studio (end-user guide) | DeSqueeze Studio</title>
-  <meta name="description" content="Complete process: sign in with Google OAuth on your machine and push videos straight into YouTube Studio. Relay does not store your video or Google password on a server." />
-  <meta name="robots" content="index,follow" />
+  <title>How to Upload to YouTube Studio with Relay (OAuth Guide) | DeSqueeze Studio</title>
+  <meta name="description" content="Step-by-step: upload videos to YouTube Studio with Relay using Google OAuth on your device. No server-side video storage. Free guide for filmmakers and creators. Coming soon: X, LinkedIn, Instagram auto-post." />
+  <meta name="keywords" content="upload to YouTube Studio, YouTube OAuth upload, Relay DeSqueeze, schedule YouTube video, Google OAuth YouTube Data API, filmmaker YouTube upload guide, publishAt YouTube, browser upload YouTube, anamorphic-desqueeze Relay" />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <meta name="author" content="DeSqueeze Studio" />
   <link rel="canonical" href="https://anamorphic-desqueeze.com/relay" />
+  <link rel="alternate" hreflang="en" href="https://anamorphic-desqueeze.com/relay" />
+  <link rel="alternate" hreflang="en-us" href="https://anamorphic-desqueeze.com/relay" />
+  <link rel="alternate" hreflang="en-gb" href="https://anamorphic-desqueeze.com/relay" />
+  <link rel="alternate" hreflang="x-default" href="https://anamorphic-desqueeze.com/relay" />
 
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="Relay — Upload to YouTube Studio | DeSqueeze Studio" />
-  <meta property="og:description" content="OAuth on your browser → upload straight into your YouTube Studio. Coming soon: X / LinkedIn / IG auto-post." />
+  <meta property="og:site_name" content="DeSqueeze Studio" />
+  <meta property="og:title" content="How to Upload to YouTube Studio with Relay" />
+  <meta property="og:description" content="Google OAuth in your browser → push straight into YouTube Studio. Privacy-friendly guide for creators." />
   <meta property="og:url" content="https://anamorphic-desqueeze.com/relay" />
   <meta property="og:image" content="https://anamorphic-desqueeze.com/preview.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="How to Upload to YouTube Studio with Relay" />
+  <meta name="twitter:description" content="OAuth on your machine. Video goes browser → YouTube. No Google password stored by Relay." />
+  <meta name="twitter:image" content="https://anamorphic-desqueeze.com/preview.jpg" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to upload to YouTube Studio with Relay",
+    "description": "Sign in with Google OAuth in your browser and upload a video directly to your YouTube channel and YouTube Studio.",
+    "url": "https://anamorphic-desqueeze.com/relay",
+    "image": "https://anamorphic-desqueeze.com/preview.jpg",
+    "inLanguage": "en",
+    "totalTime": "PT15M",
+    "tool": [{ "@type": "HowToTool", "name": "Relay by DeSqueeze Studio" }, { "@type": "HowToTool", "name": "Google account with YouTube channel" }],
+    "step": [
+      { "@type": "HowToStep", "name": "Enable YouTube Data API and create OAuth client", "text": "In Google Cloud, enable YouTube Data API v3 and create a Web OAuth client ID with your Relay origin." },
+      { "@type": "HowToStep", "name": "Connect YouTube in Relay", "text": "Open Relay YouTube page, paste the Client ID, and complete Google OAuth on your device." },
+      { "@type": "HowToStep", "name": "Upload to YouTube Studio", "text": "Choose a video file, set title and schedule if needed, then push. Open the video in YouTube Studio." }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does Relay keep my video?",
+        "acceptedAnswer": { "@type": "Answer", "text": "For YouTube Studio push, the file is sent from your browser to Google. This flow does not require storing the media on a Relay server." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I auto-post to X, LinkedIn, or Instagram?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Coming soon. Those networks need a server or separate OAuth wrappers. YouTube is available now via direct OAuth upload." }
+      },
+      {
+        "@type": "Question",
+        "name": "Where do I manage the video after upload?",
+        "acceptedAnswer": { "@type": "Answer", "text": "In YouTube Studio. Relay links you to the video’s Studio edit page when upload finishes." }
+      }
+    ]
+  }
+  </script>
 
   <meta name="google-adsense-account" content="ca-pub-6348292037303976" />
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-6BFDRLKVZK"></script>
@@ -206,10 +259,13 @@
     <div class="actions" style="margin-top:2rem">
       <a class="btn btn-primary" href="/">Back to home</a>
       <a class="btn btn-ghost" href="/guides">Guides</a>
+      <a class="btn btn-ghost" href="/privacy.html">Privacy</a>
+      <a class="btn btn-ghost" href="/get-apps.html">Get apps</a>
     </div>
 
     <footer class="site-foot">
-      © 2026 DeSqueeze Studio · <a href="/privacy.html">Privacy</a>
+      © 2026 DeSqueeze Studio · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> ·
+      <a href="mailto:teamcentersap@gmail.com">Contact</a>
     </footer>
   </main>
 </body>
