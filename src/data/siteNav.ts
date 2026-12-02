@@ -15,9 +15,24 @@ export const siteNavMobileLinkClass =
 
 export const siteNavMobileLinkActiveClass = `${siteNavMobileLinkClass} bg-white/[0.08] text-white hover:text-white`;
 
-export type SiteHeaderPage = 'home' | 'products' | 'guides';
+export type SiteHeaderPage = 'home' | 'products' | 'guides' | 'relay';
 
 export type NavItem = { id: string; label: string; href: string };
+
+const innerNav = (activeId: string): { items: NavItem[]; activeId: string } => ({
+	activeId,
+	items: [
+		{ id: 'home', label: 'Home', href: '/' },
+		{ id: 'suite', label: 'Film Suite', href: '/#suite' },
+		{ id: 'products', label: 'Products', href: '/products' },
+		{ id: 'relay', label: 'Relay', href: '/relay' },
+		{ id: 'guides', label: 'Guides', href: '/guides' },
+		{ id: 'features', label: 'Features', href: '/#features' },
+		{ id: 'before-after', label: 'See It Live', href: '/#before-after' },
+		{ id: 'faq', label: 'FAQ', href: '/#faq' },
+		{ id: 'contact', label: 'Contact', href: '/#contact' },
+	],
+});
 
 /** Nav model for `SiteHeader`: home uses in-page hashes; inner pages use `/#…` where needed. */
 export function getHeaderNav(page: SiteHeaderPage): { items: NavItem[]; activeId: string | null } {
@@ -28,6 +43,7 @@ export function getHeaderNav(page: SiteHeaderPage): { items: NavItem[]; activeId
 				{ id: 'home', label: 'Home', href: '/' },
 				{ id: 'suite', label: 'Film Suite', href: '#suite' },
 				{ id: 'products', label: 'Products', href: '/products' },
+				{ id: 'relay', label: 'Relay', href: '/relay' },
 				{ id: 'guides', label: 'Guides', href: '/guides' },
 				{ id: 'features', label: 'Features', href: '#features' },
 				{ id: 'before-after', label: 'See It Live', href: '#before-after' },
@@ -37,35 +53,9 @@ export function getHeaderNav(page: SiteHeaderPage): { items: NavItem[]; activeId
 		};
 	}
 
-	if (page === 'guides') {
-		return {
-			activeId: 'guides',
-			items: [
-				{ id: 'home', label: 'Home', href: '/' },
-				{ id: 'suite', label: 'Film Suite', href: '/#suite' },
-				{ id: 'products', label: 'Products', href: '/products' },
-				{ id: 'guides', label: 'Guides', href: '/guides' },
-				{ id: 'features', label: 'Features', href: '/#features' },
-				{ id: 'before-after', label: 'See It Live', href: '/#before-after' },
-				{ id: 'faq', label: 'FAQ', href: '/#faq' },
-				{ id: 'contact', label: 'Contact', href: '/#contact' },
-			],
-		};
-	}
-
-	return {
-		activeId: 'products',
-		items: [
-			{ id: 'home', label: 'Home', href: '/' },
-			{ id: 'suite', label: 'Film Suite', href: '/#suite' },
-			{ id: 'products', label: 'Products', href: '/products' },
-			{ id: 'guides', label: 'Guides', href: '/guides' },
-			{ id: 'features', label: 'Features', href: '/#features' },
-			{ id: 'before-after', label: 'See It Live', href: '/#before-after' },
-			{ id: 'faq', label: 'FAQ', href: '/#faq' },
-			{ id: 'contact', label: 'Contact', href: '/#contact' },
-		],
-	};
+	if (page === 'guides') return innerNav('guides');
+	if (page === 'relay') return innerNav('relay');
+	return innerNav('products');
 }
 
 export function downloadAppsHref(page: SiteHeaderPage): string {
