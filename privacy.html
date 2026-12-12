@@ -55,25 +55,30 @@
       Uploaded files are processed temporarily and automatically deleted after processing.
     </p>
 
-    <h2>Relay — YouTube Studio OAuth uploads</h2>
+    <h2>Relay — where data lives</h2>
     <p>
-      Relay’s YouTube upload flow is designed to run in <strong>your browser on your device</strong>:
+      <strong>YouTube Studio OAuth upload (on the user’s machine):</strong>
+      This path runs in <strong>your browser on your device</strong>. The Google OAuth Client ID and a short-lived access token
+      may be kept in your browser’s local storage. The video you choose is read on your device and sent
+      <strong>browser → Google / YouTube</strong>. We do not receive or store your Google password, and Relay does not
+      permanently store that media on a DeSqueeze Studio server for the Studio push. After upload, the video is managed under
+      <strong>your</strong> YouTube channel and
+      <a href="https://studio.youtube.com" target="_blank" rel="noopener noreferrer">YouTube Studio</a>,
+      subject to <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google’s Privacy Policy</a>.
     </p>
-    <ul>
-      <li>You sign in with <strong>Google OAuth</strong>. We do not receive or store your Google password.</li>
-      <li>A short-lived access token may be kept in your browser’s local storage so you can upload; it is not stored on a DeSqueeze Studio server for this flow.</li>
-      <li>Your video file is sent from your browser <strong>directly to Google / YouTube</strong>. Relay does not permanently store that media on our servers for the Studio push.</li>
-      <li>After upload, the video is managed under <strong>your</strong> YouTube channel and
-        <a href="https://studio.youtube.com" target="_blank" rel="noopener noreferrer">YouTube Studio</a>,
-        subject to <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google’s Privacy Policy</a>.
-      </li>
-    </ul>
     <p>
-      Optional schedule times use YouTube’s own publish controls. Auto-post to X, LinkedIn, or Instagram is marked
+      <strong>Compose / Queue / Accounts (on the Relay app host — not your personal computer disk):</strong>
+      If you use Relay’s calendar, compose, queue, or demo account screens, draft post text and connection labels may be saved
+      on the <strong>Relay app host</strong> (the hosted Relay application), not only on your local machine. That is separate
+      from the YouTube Studio OAuth upload path above.
+    </p>
+    <p>
+      Optional YouTube schedule times use YouTube’s own publish controls. Auto-post to X, LinkedIn, or Instagram is marked
       <em>coming soon</em> and is not part of the current live YouTube OAuth path.
     </p>
     <p>
       Full end-user steps: <a href="/relay">How to upload with Relay</a>.
+      Live Relay app: <a href="https://relay-cd3d.apps.grok.bot" rel="noopener noreferrer">https://relay-cd3d.apps.grok.bot</a>.
     </p>
 
     <h2>Personal information</h2>
