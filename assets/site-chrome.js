@@ -124,7 +124,7 @@
   var SITE_NAV = [
     { id: 'anamorphic', label: 'Anamorphic', href: '/anamorphic.html' },
     { id: 'get-apps', label: 'Get apps', href: '/get-apps.html' },
-    { id: 'acam', label: 'ACam', href: '/acamviewfinder.html', title: 'ACamViewfinder · focus / diopter' },
+    { id: 'acam', label: 'ACamViewfinder', href: '/acamviewfinder.html', title: 'ACamViewfinder · focus / diopter' },
     { id: 'light-cine', label: 'Light Cine', href: '/light-cine.html', title: 'Light Cine · expose & light' },
     { id: 'cinema-monitor', label: 'HDMI Monitor', href: '/cinemonitor.html', title: 'HDMI Monitor - Cine · iPad field monitor' },
     { id: 'livegrade', label: 'CineLut', href: '/cinelutlivegrade.html', title: 'CineLut Live Grade' },
