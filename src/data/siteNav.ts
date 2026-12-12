@@ -25,7 +25,6 @@ const innerNav = (activeId: string): { items: NavItem[]; activeId: string } => (
 		{ id: 'home', label: 'Home', href: '/' },
 		{ id: 'suite', label: 'Film Suite', href: '/#suite' },
 		{ id: 'products', label: 'Products', href: '/products' },
-		{ id: 'relay', label: 'Relay', href: '/relay' },
 		{ id: 'guides', label: 'Guides', href: '/guides' },
 		{ id: 'features', label: 'Features', href: '/#features' },
 		{ id: 'before-after', label: 'See It Live', href: '/#before-after' },
@@ -43,7 +42,6 @@ export function getHeaderNav(page: SiteHeaderPage): { items: NavItem[]; activeId
 				{ id: 'home', label: 'Home', href: '/' },
 				{ id: 'suite', label: 'Film Suite', href: '#suite' },
 				{ id: 'products', label: 'Products', href: '/products' },
-				{ id: 'relay', label: 'Relay', href: '/relay' },
 				{ id: 'guides', label: 'Guides', href: '/guides' },
 				{ id: 'features', label: 'Features', href: '#features' },
 				{ id: 'before-after', label: 'See It Live', href: '#before-after' },
@@ -54,7 +52,7 @@ export function getHeaderNav(page: SiteHeaderPage): { items: NavItem[]; activeId
 	}
 
 	if (page === 'guides') return innerNav('guides');
-	if (page === 'relay') return innerNav('relay');
+	if (page === 'relay') return innerNav('home');
 	return innerNav('products');
 }
 
