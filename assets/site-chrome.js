@@ -126,7 +126,7 @@
     { id: 'get-apps', label: 'Get apps', href: '/get-apps.html' },
     { id: 'acam', label: 'ACam', href: '/acamviewfinder.html', title: 'ACamViewfinder · focus / diopter' },
     { id: 'light-cine', label: 'Light Cine', href: '/light-cine.html', title: 'Light Cine · expose & light' },
-    { id: 'cinema-monitor', label: 'CineMonitor', href: '/cinemonitor.html' },
+    { id: 'cinema-monitor', label: 'HDMI Monitor', href: '/cinemonitor.html', title: 'HDMI Monitor - Cine · iPad field monitor' },
     { id: 'livegrade', label: 'CineLut', href: '/cinelutlivegrade.html', title: 'CineLut Live Grade' },
     { id: 'utilities', label: 'MediaUtilityPro', href: '/mediautility.html', title: 'MediaUtilityPro · timeline editor' },
     { id: 'photos', label: 'Photos', href: '/photo-editing.html', title: 'CineSnap AI · Photo editing' },
