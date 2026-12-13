@@ -120,7 +120,7 @@
   /* Only Document Management System is hidden from nav (page still live). */
   var SITE_NAV = [
     { id: 'studio', label: 'Studio', href: '/', title: 'DeSqueeze Studio · cinema kit' },
-    { id: 'shoot', label: 'Shoot', href: '/#shoot', title: 'Shoot · pick one $50 Pro app' },
+    { id: 'shoot', label: 'Shoot', href: '/#shoot', title: 'Shoot · pick one Pro shoot app' },
     { id: 'edit', label: 'Edit', href: '/mediautility.html', title: 'MediaUtilityPro · edit, titles, release' },
     { id: 'prep', label: 'Prep', href: '/#prep', title: 'ACamViewfinder · Light Cine' },
     { id: 'apps', label: 'Apps', href: '/get-apps.html', title: 'All store links' },
