@@ -1542,14 +1542,14 @@ progress.hidden { display: none; }
 
 /* ----- Product pages (reference: photo-editing.html — violet accent + purple-night hero) ----- */
 .product-skin {
-  --product-accent: #a78bfa;
+  --product-accent: #e8a54b;
 }
 html[data-theme="dark"] .product-skin {
   background: #0a0c10;
   color: #cbd5e1;
 }
 .product-skin--guides {
-  --product-accent: #94a3b8;
+  --product-accent: #e8a54b;
 }
 
 /* Hub homepage: full-width technical band above the catalog card */
@@ -1820,13 +1820,13 @@ html[data-theme="dark"] .product-skin {
 }
 .hub-hero__buy {
   font-weight: 600;
-  color: rgba(196, 181, 253, 0.95) !important;
+  color: rgba(232, 165, 75, 0.95) !important;
   text-decoration: underline;
   text-decoration-color: rgba(var(--studio-accent-rgb), 0.35);
   text-underline-offset: 2px;
 }
 .hub-hero__buy:hover {
-  color: #f5f3ff !important;
+  color: #f2f0ed !important;
   text-decoration-color: rgba(var(--studio-accent-rgb), 0.55);
 }
 .hub-hero__tool-title {
@@ -3146,9 +3146,9 @@ html[data-theme="dark"] .product-skin {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #ede9fe;
-  background: rgba(167, 139, 250, 0.25);
-  border: 1px solid rgba(167, 139, 250, 0.45);
+  color: #1a1208;
+  background: rgba(232, 165, 75, 0.9);
+  border: 1px solid rgba(232, 165, 75, 0.55);
 }
 
 /* CineLut: compact spec bar (inside light hero card) */
@@ -3261,20 +3261,21 @@ a.page-cta:hover {
    when the flag is absent. Goal: every surface stays readable.
    ========================================================= */
 :root[data-theme="dark"] {
-  --bg: #0a0d12;
-  --bg-elevated: #12171f;
+  --bg: #09090b;
+  --bg-elevated: #121216;
   --panel: rgba(255, 255, 255, 0.05);
   --card: rgba(255, 255, 255, 0.06);
-  --text: #eef2f7;
-  --muted: rgba(226, 232, 240, 0.74);
-  --accent: #c4b5fd;
-  --accent-soft: rgba(167, 139, 250, 0.18);
-  --studio-accent-rgb: 167, 139, 250;
-  --border: rgba(255, 255, 255, 0.14);
+  --text: #f2f0ed;
+  --muted: rgba(242, 240, 237, 0.68);
+  --accent: #e8a54b;
+  --accent-soft: rgba(232, 165, 75, 0.16);
+  --studio-accent-rgb: 232, 165, 75;
+  --product-accent: #e8a54b;
+  --border: rgba(242, 240, 237, 0.12);
   --danger: #f87171;
-  --link: rgba(186, 201, 220, 0.95);
-  --link-hover: #f1f5f9;
-  --link-underline: rgba(148, 163, 184, 0.42);
+  --link: #7dd3c0;
+  --link-hover: #a7ebe0;
+  --link-underline: rgba(125, 211, 192, 0.38);
 }
 
 /* Web Studio tool controls */
@@ -3491,7 +3492,8 @@ a.page-cta:hover {
   border-color: rgba(248, 250, 252, 0.45);
 }
 :root[data-theme="dark"] .product-skin--guides .product-cta--primary {
-  color: #0b0f14 !important;
+  background: #e8a54b !important;
+  color: #140f08 !important;
 }
 
 /* Theme toggle control (injected by site-chrome.js) */
@@ -4501,4 +4503,18 @@ body.product-skin {
   .apps-row {
     animation: none;
   }
+}
+
+
+/* Studio amber CTAs — override leftover purple product accents */
+:root[data-theme="dark"] .product-cta--primary,
+:root[data-theme="dark"] .sticky-buy .product-cta--primary,
+:root[data-theme="dark"] .sticky-buy__main,
+.product-skin .product-cta--primary {
+  background: #e8a54b !important;
+  border-color: rgba(0, 0, 0, 0.28) !important;
+  color: #140f08 !important;
+}
+:root[data-theme="dark"] .theme-toggle::before {
+  background: #e8a54b;
 }
