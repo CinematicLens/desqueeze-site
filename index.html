@@ -72,7 +72,7 @@
     src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6348292037303976"
     crossorigin="anonymous"></script>
 
-  <link rel="stylesheet" href="./style.css?v=64" />
+  <link rel="stylesheet" href="./style.css?v=65" />
 
   <!-- Structured Data: Organization + SoftwareApplication -->
   <script type="application/ld+json">
@@ -462,14 +462,16 @@
 
     /* ===================== Dark theme (data-theme="dark" flag) ===================== */
     :root[data-theme="dark"] {
-      --bg: #0a0d12;
-      --bg-elevated: #12171f;
-      --fg: #eef2f7;
-      --muted: rgba(226,232,240,.74);
-      --accent: #c4b5fd;
-      --accent-soft: rgba(167,139,250,.18);
-      --border: rgba(255,255,255,.14);
-      --premium-glow: rgba(56,189,248,.22);
+      --bg: #09090b;
+      --bg-elevated: #121216;
+      --fg: #f2f0ed;
+      --text: #f2f0ed;
+      --muted: rgba(242,240,237,.68);
+      --accent: #e8a54b;
+      --accent-soft: rgba(232,165,75,.16);
+      --product-accent: #e8a54b;
+      --border: rgba(242,240,237,.12);
+      --premium-glow: rgba(232,165,75,.22);
     }
     :root[data-theme="dark"] .btn { background: rgba(255,255,255,.06); }
     :root[data-theme="dark"] .btn--primary { color: #0b0f14; }
@@ -516,7 +518,7 @@
   </style>
 </head>
 
-<body class="home-buy-focus product-skin product-skin--hub">
+<body class="home-buy-focus product-skin product-skin--hub" data-no-anamorphic-promo="true">
 
   <!-- Header: single nav, no repetitive guide links -->
   <header class="site-header">
@@ -531,19 +533,15 @@
   <p class="visually-hidden">Lens compatibility: Anamorphic Desqueezer corrects anamorphic footage from Sirui, Moment, Moondog Labs, Vazen, Atlas, and similar lenses when you set the matching squeeze factor. DeSqueeze Studio is independent and not affiliated with or endorsed by those manufacturers.</p>
 
   <section class="studio-hero" aria-labelledby="hub-hero-title">
-    <img class="studio-hero__bg" src="/assets/anamorphic-oval-bokeh-hero.jpg?v=1" width="1600" height="891" alt="" loading="eager" decoding="async" fetchpriority="high">
+    <img class="studio-hero__bg" src="/assets/studio-hero-bokeh-lift.jpg?v=1" width="1600" height="891" alt="" loading="eager" decoding="async" fetchpriority="high">
+    <div class="studio-hero__veil" aria-hidden="true"></div>
     <div class="studio-hero__inner">
-      <p class="studio-hero__eyebrow">DeSqueeze Studio · cinema kit</p>
+      <p class="studio-hero__brand">DeSqueeze Studio</p>
       <h1 id="hub-hero-title">Shoot. Edit. Release.</h1>
-      <p class="studio-hero__lede">Pick one capture app for the job — then finish titles and delivery in MediaUtilityPro. One-time Pro unlocks. No subscription. No account.</p>
+      <p class="studio-hero__lede">One capture app for the job — then titles and delivery in MediaUtilityPro. One-time Pro. No subscription.</p>
       <div class="studio-hero__ctas">
         <a class="product-cta product-cta--primary cta-appstore-flash" href="https://apps.apple.com/app/anamorphicdesqueezer/id6757354068?utm_source=desqueeze_site&amp;utm_medium=web&amp;utm_campaign=studio_hero" target="_blank" rel="noopener">Get AnamorphicdeSqueeze</a>
         <a class="product-cta" href="#shoot">Choose how you shoot</a>
-      </div>
-      <div class="studio-hero__trust" aria-label="Trust signals">
-        <span>Official Apple App Store</span>
-        <span>One-time Pro · no subscription</span>
-        <span>Data not collected</span>
       </div>
     </div>
   </section>
@@ -1323,9 +1321,9 @@
     </div>
   </footer>
 
-  <div class="sticky-buy" role="region" aria-label="Apple App Store links">
-    <a class="sticky-buy__main" href="#app-store-strip">Apple App Store links</a>
-    <a class="sticky-buy__secondary" href="https://apps.apple.com/app/cinelutlivegrade/id6760215504" target="_blank" rel="noopener">CineLut — Store</a>
+  <div class="sticky-buy" role="region" aria-label="Get AnamorphicdeSqueeze">
+    <a class="sticky-buy__main" href="https://apps.apple.com/app/anamorphicdesqueezer/id6757354068?utm_source=desqueeze_site&amp;utm_medium=web&amp;utm_campaign=studio_sticky" target="_blank" rel="noopener">Get AnamorphicdeSqueeze</a>
+    <a class="sticky-buy__secondary" href="#shoot">Choose how you shoot</a>
   </div>
 
   <!-- JSZip for batch ZIP (keep as you had) -->
@@ -1385,6 +1383,6 @@
       } catch(e) {}
     })();
   </script>
-  <script src="/assets/site-chrome.js?v=45"></script>
+  <script src="/assets/site-chrome.js?v=46"></script>
 </body>
 </html>

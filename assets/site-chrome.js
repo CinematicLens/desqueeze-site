@@ -112,11 +112,8 @@
   }
 
   function shouldShowAnamorphicPromo() {
-    if (document.body && document.body.getAttribute('data-no-anamorphic-promo') === 'true') {
-      return false;
-    }
-    var path = normalizePromoPath(window.location.pathname);
-    return ANAMORPHIC_PROMO_SKIP_PAGES.indexOf(path) === -1;
+    /* Inset square promo fights the full-bleed studio / product heroes — keep off. */
+    return false;
   }
 
   /* -------- Site-wide main nav -------- */
