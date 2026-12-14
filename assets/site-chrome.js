@@ -228,6 +228,35 @@
     header.insertAdjacentElement('afterend', banner);
   }
 
+  /* Extended Black Friday sale title — sitewide, points to apps catalog */
+  var SALE_TITLE = {
+    href: '/get-apps.html',
+    label: 'Extended Black Friday — up to 70% off. Check individual apps for sales.'
+  };
+
+  function buildSaleTitle() {
+    if (document.querySelector('.sale-title')) {
+      return;
+    }
+    var header = document.querySelector('.site-header');
+    if (!header || !document.body) {
+      return;
+    }
+
+    var bar = document.createElement('div');
+    bar.className = 'sale-title';
+    bar.setAttribute('role', 'status');
+
+    var link = document.createElement('a');
+    link.className = 'sale-title__link';
+    link.href = SALE_TITLE.href;
+    link.textContent = SALE_TITLE.label;
+
+    bar.appendChild(link);
+    document.body.insertBefore(bar, header);
+    document.body.classList.add('has-sale-title');
+  }
+
   function buildFooterTrust() {
     var footer = document.querySelector('.site-footer');
     if (!footer || footer.querySelector('.site-footer__trust')) {
@@ -839,6 +868,7 @@
   }
 
   function onDomReady() {
+    buildSaleTitle();
     buildSiteNav();
     buildAnamorphicPromoBanner();
     buildLanguageSwitcher();

@@ -4534,3 +4534,38 @@ body.product-skin {
 :root[data-theme="dark"] .theme-toggle::before {
   background: #e8a54b;
 }
+
+/* === Extended Black Friday sale title === */
+.sale-title {
+  position: relative;
+  z-index: 60;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.55rem 1rem;
+  text-align: center;
+  background: #140f08;
+  border-bottom: 1px solid rgba(232, 165, 75, 0.35);
+}
+.sale-title__link {
+  color: #f6e7c8;
+  text-decoration: none;
+  font-size: clamp(0.82rem, 2.4vw, 0.95rem);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+}
+.sale-title__link:hover {
+  color: #e8a54b;
+}
+.home-buy-focus.has-sale-title .site-header {
+  top: 2.65rem;
+}
+@media (max-width: 520px) {
+  .sale-title {
+    padding: 0.5rem 0.75rem;
+  }
+  .home-buy-focus.has-sale-title .site-header {
+    top: 3.15rem;
+  }
+}
