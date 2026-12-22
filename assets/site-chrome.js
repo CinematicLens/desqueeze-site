@@ -215,7 +215,7 @@
       '<p class="anamorphic-promo-banner__kicker">Saleable features</p>' +
       '<h2 class="anamorphic-promo-banner__side-title"><a href="/anamorphic-desqueeze-iphone.html">Anamorphic Desqueezer</a></h2>' +
       '<ul class="anamorphic-promo-banner__features">' +
-        '<li><strong>Live record</strong><span>Desqueeze while you shoot</span></li>' +
+        '<li><strong>Live record</strong><span>Desqueeze while you make films</span></li>' +
         '<li><strong>Scopes</strong><span>Zebras, waveform, false color, peaking</span></li>' +
         '<li><strong>Ratios</strong><span>1.15×–2.0× presets plus Custom</span></li>' +
         '<li><strong>Export</strong><span>CinemaScope ProRes / 10-bit and FCPXML</span></li>' +
