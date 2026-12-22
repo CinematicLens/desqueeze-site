@@ -204,10 +204,25 @@
     var banner = document.createElement('div');
     banner.className = 'anamorphic-promo-banner';
     banner.setAttribute('role', 'region');
-    banner.setAttribute('aria-label', 'AnamorphicDesqueezer for mobile');
+    banner.setAttribute('aria-label', 'Anamorphic Desqueezer and CineLut Live Grade features');
 
     var inner = document.createElement('div');
     inner.className = 'anamorphic-promo-banner__inner';
+
+    var left = document.createElement('aside');
+    left.className = 'anamorphic-promo-banner__side anamorphic-promo-banner__side--anamorphic';
+    left.innerHTML =
+      '<p class="anamorphic-promo-banner__kicker">Saleable features</p>' +
+      '<h2 class="anamorphic-promo-banner__side-title"><a href="/anamorphic-desqueeze-iphone.html">Anamorphic Desqueezer</a></h2>' +
+      '<ul class="anamorphic-promo-banner__features">' +
+        '<li><strong>Live record</strong><span>Desqueeze while you shoot</span></li>' +
+        '<li><strong>Scopes</strong><span>Zebras, waveform, false color, peaking</span></li>' +
+        '<li><strong>Ratios</strong><span>1.15×–2.0× presets plus Custom</span></li>' +
+        '<li><strong>Export</strong><span>CinemaScope ProRes / 10-bit and FCPXML</span></li>' +
+        '<li><strong>Finish</strong><span>Batch clips, merge, and DNG stills</span></li>' +
+        '<li><strong>Devices</strong><span>iPhone, iPad, and Mac</span></li>' +
+      '</ul>' +
+      '<a class="product-cta product-cta--primary" href="https://apps.apple.com/app/anamorphicdesqueezer/id6757354068?utm_source=desqueeze_site&amp;utm_medium=web&amp;utm_campaign=hero_side_anamorphic" target="_blank" rel="noopener">Get Anamorphic Desqueezer</a>';
 
     var link = document.createElement('a');
     link.className = 'anamorphic-promo-banner__link';
@@ -225,9 +240,26 @@
     img.loading = 'eager';
     img.decoding = 'async';
 
+    var right = document.createElement('aside');
+    right.className = 'anamorphic-promo-banner__side anamorphic-promo-banner__side--cinelut';
+    right.innerHTML =
+      '<p class="anamorphic-promo-banner__kicker">Saleable features</p>' +
+      '<h2 class="anamorphic-promo-banner__side-title"><a href="/cinelutlivegrade.html">CineLut Live Grade</a></h2>' +
+      '<ul class="anamorphic-promo-banner__features">' +
+        '<li><strong>Live grade</strong><span>LUT and CDL on the camera feed</span></li>' +
+        '<li><strong>VFX</strong><span>VFX effects on the live picture</span></li>' +
+        '<li><strong>Scopes</strong><span>Waveform, parade, histogram, vectorscope</span></li>' +
+        '<li><strong>Record</strong><span>Graded ProRes or raw plate</span></li>' +
+        '<li><strong>Dailies</strong><span>CDL, LUT, and EDL handoff</span></li>' +
+        '<li><strong>Mac</strong><span>On-set grade for DITs and color</span></li>' +
+      '</ul>' +
+      '<a class="product-cta product-cta--primary" href="https://apps.apple.com/app/cinelutlivegrade/id6760215504?utm_source=desqueeze_site&amp;utm_medium=web&amp;utm_campaign=hero_side_cinelut" target="_blank" rel="noopener">Get CineLut Live Grade</a>';
+
     frame.appendChild(img);
     link.appendChild(frame);
+    inner.appendChild(left);
     inner.appendChild(link);
+    inner.appendChild(right);
     banner.appendChild(inner);
     header.insertAdjacentElement('afterend', banner);
   }

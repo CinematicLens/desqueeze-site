@@ -1682,14 +1682,83 @@ html[data-theme="dark"] .product-skin {
 .anamorphic-promo-banner__inner {
   max-width: 1200px;
   margin: 0 auto;
-  display: flex;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(28rem, 34vw) minmax(0, 1fr);
+  gap: 0.9rem 1rem;
+  align-items: stretch;
 }
 .anamorphic-promo-banner__link {
   display: block;
   text-decoration: none;
   color: inherit;
-  width: min(100%, 28rem);
+  width: 100%;
+}
+.anamorphic-promo-banner__side {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 0.85rem 0.9rem 0.95rem;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(8, 12, 20, 0.55);
+}
+.anamorphic-promo-banner__kicker {
+  margin: 0 0 0.25rem;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(232, 165, 75, 0.95);
+}
+.anamorphic-promo-banner__side-title {
+  margin: 0 0 0.65rem;
+  font-size: 1.02rem;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.anamorphic-promo-banner__side-title a {
+  color: #f8fafc;
+  text-decoration: none;
+}
+.anamorphic-promo-banner__features {
+  list-style: none;
+  margin: 0 0 0.8rem;
+  padding: 0;
+  display: grid;
+  gap: 0.42rem;
+}
+.anamorphic-promo-banner__features li {
+  display: grid;
+  gap: 0.05rem;
+}
+.anamorphic-promo-banner__features strong {
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(232, 165, 75, 0.95);
+}
+.anamorphic-promo-banner__features span {
+  font-size: 0.84rem;
+  line-height: 1.35;
+  color: rgba(226, 232, 240, 0.88);
+}
+.anamorphic-promo-banner__side .product-cta {
+  align-self: flex-start;
+  margin-top: auto;
+}
+@media (max-width: 980px) {
+  .anamorphic-promo-banner__inner {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+  .anamorphic-promo-banner__link {
+    width: min(100%, 28rem);
+    order: -1;
+  }
+  .anamorphic-promo-banner__side {
+    width: 100%;
+  }
 }
 .anamorphic-promo-banner__frame {
   position: relative;
