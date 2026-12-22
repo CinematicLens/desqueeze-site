@@ -212,7 +212,6 @@
     var left = document.createElement('aside');
     left.className = 'anamorphic-promo-banner__side anamorphic-promo-banner__side--anamorphic';
     left.innerHTML =
-      '<p class="anamorphic-promo-banner__kicker">Saleable features</p>' +
       '<h2 class="anamorphic-promo-banner__side-title"><a href="/anamorphic-desqueeze-iphone.html">Anamorphic Desqueezer</a></h2>' +
       '<ul class="anamorphic-promo-banner__features">' +
         '<li><strong>Live record</strong><span>Desqueeze while you make films</span></li>' +
@@ -243,7 +242,6 @@
     var right = document.createElement('aside');
     right.className = 'anamorphic-promo-banner__side anamorphic-promo-banner__side--cinelut';
     right.innerHTML =
-      '<p class="anamorphic-promo-banner__kicker">Saleable features</p>' +
       '<h2 class="anamorphic-promo-banner__side-title"><a href="/cinelutlivegrade.html">CineLut Live Grade</a></h2>' +
       '<ul class="anamorphic-promo-banner__features">' +
         '<li><strong>Live grade</strong><span>LUT and CDL on the camera feed</span></li>' +
