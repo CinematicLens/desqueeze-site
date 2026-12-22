@@ -1642,9 +1642,11 @@ html[data-theme="dark"] .product-skin {
   align-self: center;
 }
 .hub-hero__visual--anamorphic-bokeh .hub-hero__visual-link img {
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  max-height: min(52vh, 420px);
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1600 / 891;
+  object-fit: contain;
+  max-height: none;
 }
 .hub-hero__visual--anamorphic-bokeh .hub-hero__visual-caption {
   text-transform: none;
@@ -1680,11 +1682,14 @@ html[data-theme="dark"] .product-skin {
 .anamorphic-promo-banner__inner {
   max-width: 1200px;
   margin: 0 auto;
+  display: flex;
+  justify-content: center;
 }
 .anamorphic-promo-banner__link {
   display: block;
   text-decoration: none;
   color: inherit;
+  width: min(100%, 28rem);
 }
 .anamorphic-promo-banner__frame {
   position: relative;
@@ -1693,7 +1698,8 @@ html[data-theme="dark"] .product-skin {
   border: 1px solid rgba(56, 189, 248, 0.22);
   background: #050608;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
-  max-height: min(42vh, 380px);
+  aspect-ratio: 1 / 1;
+  width: 100%;
 }
 .anamorphic-promo-banner__icon {
   position: absolute;
@@ -1714,10 +1720,9 @@ html[data-theme="dark"] .product-skin {
 .anamorphic-promo-banner__frame > img:not(.anamorphic-promo-banner__icon) {
   display: block;
   width: 100%;
-  max-height: min(42vh, 380px);
-  height: auto;
-  object-fit: contain;
-  object-position: center top;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 .hub-hero__visual.anamorphic-promo-banner__frame {
   overflow: hidden;
