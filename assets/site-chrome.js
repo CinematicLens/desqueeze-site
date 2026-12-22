@@ -842,27 +842,8 @@
     }
   }
 
-  function buildVfxFlash() {
-    var header = document.querySelector('.site-header__inner');
-    if (!header || header.querySelector('.vfx-flash')) {
-      return;
-    }
-    var link = document.createElement('a');
-    link.className = 'vfx-flash';
-    link.href = '/#vfx';
-    link.textContent = 'VFX effects';
-    link.setAttribute('aria-label', 'VFX effects in CineLut Live Grade and CineSnap AI');
-    var nav = header.querySelector('.nav');
-    if (nav) {
-      header.insertBefore(link, nav);
-    } else {
-      header.appendChild(link);
-    }
-  }
-
   function onDomReady() {
     buildSiteNav();
-    buildVfxFlash();
     buildAnamorphicPromoBanner();
     buildLanguageSwitcher();
     buildThemeToggle();
