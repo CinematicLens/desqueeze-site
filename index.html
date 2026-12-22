@@ -10,7 +10,7 @@
   <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
 
   <!-- ===================== SEO — USA, Hollywood, cinematographers, global ===================== -->
-  <title>DeSqueeze Studio — Shoot · Edit · Release | Cinema Kit</title>
+  <title>Anamorphic Desqueezer — Live Desqueeze for iPhone | DeSqueeze Studio</title>
   <meta name="description"
         content="For iPhone users who shoot anamorphic: live-record desqueezed with scopes, CinemaScope ProRes / 10-bit, and FCPXML. Sirui, Moment, Moondog — iPhone, iPad, Mac." />
   <meta name="keywords"
@@ -72,7 +72,7 @@
     src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6348292037303976"
     crossorigin="anonymous"></script>
 
-  <link rel="stylesheet" href="./style.css?v=72" />
+  <link rel="stylesheet" href="./style.css?v=63" />
 
   <!-- Structured Data: Organization + SoftwareApplication -->
   <script type="application/ld+json">
@@ -191,10 +191,10 @@
       --bg-elevated: #ffffff;
       --fg: #0b0f14;
       --muted: rgba(11,15,20,.72);
-      --accent: #e8a54b;
-      --accent-soft: rgba(232,165,75,.16);
+      --accent: #a78bfa;
+      --accent-soft: rgba(167,139,250,.14);
       --border: rgba(11,15,20,.14);
-      --premium-glow: rgba(232,165,75,.18);
+      --premium-glow: rgba(167,139,250,.18);
     }
     body {
       background: var(--bg);
@@ -218,7 +218,7 @@
       transition: border-color .2s, background .2s, color .2s;
     }
     .btn:hover { border-color: rgba(0,188,212,.55); background: rgba(0,188,212,.08); }
-    .btn--primary { border-color: var(--accent); color: #140f08; background: rgba(232,165,75,.18); }
+    .btn--primary { border-color: var(--accent); color: #4c1d95; background: rgba(167,139,250,.12); }
     .btn--primary:hover { background: var(--accent-soft); border-color: var(--accent); color: #0b0f14; }
 
     .hero .card {
@@ -462,16 +462,14 @@
 
     /* ===================== Dark theme (data-theme="dark" flag) ===================== */
     :root[data-theme="dark"] {
-      --bg: #09090b;
-      --bg-elevated: #121216;
-      --fg: #f2f0ed;
-      --text: #f2f0ed;
-      --muted: rgba(242,240,237,.68);
-      --accent: #e8a54b;
-      --accent-soft: rgba(232,165,75,.16);
-      --product-accent: #e8a54b;
-      --border: rgba(242,240,237,.12);
-      --premium-glow: rgba(232,165,75,.22);
+      --bg: #0a0d12;
+      --bg-elevated: #12171f;
+      --fg: #eef2f7;
+      --muted: rgba(226,232,240,.74);
+      --accent: #c4b5fd;
+      --accent-soft: rgba(167,139,250,.18);
+      --border: rgba(255,255,255,.14);
+      --premium-glow: rgba(56,189,248,.22);
     }
     :root[data-theme="dark"] .btn { background: rgba(255,255,255,.06); }
     :root[data-theme="dark"] .btn--primary { color: #0b0f14; }
@@ -503,7 +501,7 @@
     :root[data-theme="dark"] .house-ad a.btnlink { background: rgba(255,255,255,.06); color: var(--fg); border-color: rgba(255,255,255,.24); }
     :root[data-theme="dark"] .adsense-card { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.18); }
     :root[data-theme="dark"] .adsense-label { color: var(--muted); }
-    :root[data-theme="dark"] .landing-app-bar__card { background: linear-gradient(160deg, #121216 0%, rgba(232,165,75,0.08) 100%); border-color: rgba(232,165,75,.28); }
+    :root[data-theme="dark"] .landing-app-bar__card { background: linear-gradient(160deg, #12171f 0%, rgba(167,139,250,0.08) 100%); border-color: rgba(167,139,250,.28); }
     :root[data-theme="dark"] .landing-app-bar__title { color: rgba(226,232,240,.6); }
     :root[data-theme="dark"] .landing-app-bar__links a { background: rgba(255,255,255,.06); }
     :root[data-theme="dark"] .hero-cta-note a {
@@ -518,7 +516,7 @@
   </style>
 </head>
 
-<body class="home-buy-focus product-skin product-skin--hub" data-no-anamorphic-promo="true">
+<body class="home-buy-focus product-skin product-skin--hub">
 
   <!-- Header: single nav, no repetitive guide links -->
   <header class="site-header">
@@ -532,100 +530,70 @@
 
   <p class="visually-hidden">Lens compatibility: Anamorphic Desqueezer corrects anamorphic footage from Sirui, Moment, Moondog Labs, Vazen, Atlas, and similar lenses when you set the matching squeeze factor. DeSqueeze Studio is independent and not affiliated with or endorsed by those manufacturers.</p>
 
-  <section class="studio-hero" aria-labelledby="hub-hero-title">
-    <img class="studio-hero__bg" src="/assets/studio-hero-bokeh-lift.jpg?v=1" width="1600" height="891" alt="" loading="eager" decoding="async" fetchpriority="high">
-    <div class="studio-hero__veil" aria-hidden="true"></div>
-    <div class="studio-hero__inner">
-      <p class="studio-hero__brand">DeSqueeze Studio</p>
-      <h1 id="hub-hero-title">Shoot. Edit. Release.</h1>
-      <p class="studio-hero__lede">One capture app for the job — then titles and delivery in MediaUtilityPro. One-time Pro. No subscription.</p>
-      <div class="studio-hero__ctas">
-        <a class="product-cta product-cta--primary cta-appstore-flash" href="https://apps.apple.com/app/anamorphicdesqueezer/id6757354068?utm_source=desqueeze_site&amp;utm_medium=web&amp;utm_campaign=studio_hero" target="_blank" rel="noopener">Get AnamorphicdeSqueeze</a>
-        <a class="product-cta" href="#shoot">Choose how you shoot</a>
+  <section class="hub-hero" aria-labelledby="hub-hero-title">
+    <div class="hub-hero__inner hub-hero__inner--split">
+      <div class="hub-hero__copy">
+        <p class="product-hero__eyebrow">For iPhone anamorphic · Live record + desqueeze</p>
+        <h1 id="hub-hero-title">Shoot anamorphic on iPhone. See it right.</h1>
+        <p class="hub-hero__lead">If you put a Sirui, Moment, or any anamorphic lens on iPhone — <strong>live-record desqueezed</strong> instead of fixing stretch later. Oval bokeh, correct framing, CinemaScope export with ProRes / 10-bit and FCPXML. iPhone, iPad, and Mac.</p>
+        <section class="hub-hero__tool hub-hero__tool--primary" aria-labelledby="hub-tool-anamorphic">
+          <h2 class="hub-hero__tool-title" id="hub-tool-anamorphic"><a href="/anamorphic-desqueeze-iphone.html">Anamorphic Desqueezer</a></h2>
+          <p class="hub-hero__tool-body">Made for iPhone users who need anamorphic desqueeze — and cinematographers who need it on set: real-time desqueeze while you roll · waveform, false color, peaking, zebras · ProRes / FCPXML · batch merge. <a href="/anamorphic-desqueeze-iphone.html">See the toolkit</a> · <a href="/anamorphic.html">Full workflow</a>.</p>
+          <div class="hub-hero__tool-ctas">
+            <a class="product-cta product-cta--primary cta-appstore-flash" href="https://apps.apple.com/app/anamorphicdesqueezer/id6757354068?utm_source=desqueeze_site&amp;utm_medium=web&amp;utm_campaign=hub_primary" target="_blank" rel="noopener">Get Anamorphic Desqueezer</a>
+          </div>
+        </section>
+        <h2 class="hub-hero__secondary-heading" id="hub-set-apps-heading">Also on set — what crews install next</h2>
+        <div class="hub-hero__tools hub-hero__tools--secondary" aria-labelledby="hub-set-apps-heading">
+          <section class="hub-hero__tool hub-hero__tool--compact" aria-labelledby="hub-tool-acam">
+            <h3 class="hub-hero__tool-title" id="hub-tool-acam"><a href="/acamviewfinder.html">ACamViewfinder</a></h3>
+            <p class="hub-hero__tool-body">Diopter, DOF, hyperfocal, and split-framing for 1st ACs — the on-set tool people open most. <a class="hub-hero__buy" href="https://apps.apple.com/app/acamviewfinder/id6799646282?utm_source=desqueeze_site&amp;utm_medium=web&amp;utm_campaign=hub_set" target="_blank" rel="noopener">Apple App Store ↗</a> · <a href="/acamviewfinder.html">Overview</a></p>
+          </section>
+          <section class="hub-hero__tool hub-hero__tool--compact" aria-labelledby="hub-tool-cinemonitor">
+            <h3 class="hub-hero__tool-title" id="hub-tool-cinemonitor"><a href="/cinemonitor.html">HDMI Monitor</a></h3>
+            <p class="hub-hero__tool-body">iPad HDMI/UVC field monitor (App Store: <em>HDMI Monitor - Cine</em>) — free preview · Pro scopes, LUTs, peaking, Wi‑Fi. <a class="hub-hero__buy" href="https://apps.apple.com/app/hdmi-monitor-cine/id6799375966?utm_source=desqueeze_site&amp;utm_medium=web&amp;utm_campaign=hub_set" target="_blank" rel="noopener">Apple App Store ↗</a> · <a href="/cinemonitor.html">Product page</a></p>
+          </section>
+          <section class="hub-hero__tool hub-hero__tool--compact" aria-labelledby="hub-tool-cinelut">
+            <h3 class="hub-hero__tool-title" id="hub-tool-cinelut"><a href="/cinelutlivegrade.html">CineLut Live Grade</a></h3>
+            <p class="hub-hero__tool-body">Live LUT/CDL, scopes, and ProRes dailies on MacBook for DITs and color. <a class="hub-hero__buy" href="https://apps.apple.com/app/cinelutlivegrade/id6760215504?utm_source=desqueeze_site&amp;utm_medium=web&amp;utm_campaign=hub_set" target="_blank" rel="noopener">Apple App Store ↗</a> · <a href="/cinelutlivegrade.html">Overview</a></p>
+          </section>
+          <section class="hub-hero__tool hub-hero__tool--compact" aria-labelledby="hub-tool-lightcine">
+            <h3 class="hub-hero__tool-title" id="hub-tool-lightcine"><a href="/light-cine.html">Light Cine</a></h3>
+            <p class="hub-hero__tool-body">Cinema exposure, key/fill ratio, and exposure match for DPs and gaffers. <a class="hub-hero__buy" href="https://apps.apple.com/app/light-cine/id6818025460?utm_source=desqueeze_site&amp;utm_medium=web&amp;utm_campaign=hub_set" target="_blank" rel="noopener">Apple App Store ↗</a> · <a href="/light-cine.html">Overview</a></p>
+          </section>
+        </div>
+        <p class="hub-hero__skips"><a href="#need-path">What do you need?</a> · <a href="/anamorphic-desqueeze-iphone.html">AnamorphicdeSqueeze</a> · <a href="/acamviewfinder.html">ACamViewfinder</a> · <a href="/light-cine.html">Light Cine</a> · <a href="/cinemonitor.html">CineMonitor</a> · <a href="/cinelutlivegrade.html">CineLut</a> · <a href="#for-studios">Studios</a> · <a href="/get-apps.html">Get apps</a></p>
+      </div>
+      <figure class="hub-hero__visual hub-hero__visual--anamorphic-bokeh">
+        <a class="hub-hero__visual-link" href="https://apps.apple.com/app/anamorphicdesqueezer/id6757354068?utm_source=desqueeze_site&amp;utm_medium=web&amp;utm_campaign=hub_bokeh" target="_blank" rel="noopener">
+          <img src="/assets/anamorphic-oval-bokeh-hero.jpg?v=1" width="1600" height="891" alt="Anamorphic night portrait with oval bokeh — the look Anamorphic Desqueezer shows live on iPhone" loading="eager" decoding="async" fetchpriority="high">
+        </a>
+        <figcaption class="hub-hero__visual-caption"><a href="https://apps.apple.com/app/anamorphicdesqueezer/id6757354068?utm_source=desqueeze_site&amp;utm_medium=web&amp;utm_campaign=hub_bokeh_cap" target="_blank" rel="noopener">Oval anamorphic bokeh · Live desqueeze on iPhone — Get the app ↗</a></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <aside class="sell-band sell-band--primary" aria-label="Install anamorphic apps">
+    <div class="sell-band__inner">
+      <p class="sell-band__title">Anamorphic desqueeze for iPhone — live, not post-only</p>
+      <p class="sell-band__lede">Live-record desqueezed. Scopes while you shoot. CinemaScope out with ProRes / 10-bit and FCPXML — for phone shooters and cinematographers.</p>
+      <div class="sell-band__ctas">
+        <a class="product-cta product-cta--primary cta-appstore-flash" href="https://apps.apple.com/app/anamorphicdesqueezer/id6757354068?utm_source=desqueeze_site&amp;utm_medium=web&amp;utm_campaign=sell_band" target="_blank" rel="noopener">Get Anamorphic Desqueezer</a>
+        <a class="product-cta" href="/anamorphic-desqueeze-iphone.html">See the toolkit</a>
       </div>
     </div>
-  </section>
-
-  <section class="pipeline" id="pipeline" aria-labelledby="pipeline-title">
-    <h2 class="pipeline__title" id="pipeline-title">How crews use the kit</h2>
-    <p class="pipeline__lede">Same studio. Separate jobs. Prep tools, one shoot app, then edit and release.</p>
-    <ol class="pipeline__steps">
-      <li class="pipeline__step"><strong>Prep</strong><span>ACamViewfinder · Light Cine</span></li>
-      <li class="pipeline__step"><strong>Shoot</strong><span>Pick one Pro shoot app</span></li>
-      <li class="pipeline__step"><strong>Edit</strong><span>MediaUtilityPro titles &amp; timeline</span></li>
-      <li class="pipeline__step"><strong>Release</strong><span>Clean export to Photos / Files</span></li>
-    </ol>
-  </section>
-
-  <section class="shoot-doors" id="shoot" aria-labelledby="shoot-title">
-    <h2 class="shoot-doors__title" id="shoot-title">Shoot — pick one</h2>
-    <p class="shoot-doors__lede">Same one-time Pro model. Different job. Desqueeze is only in AnamorphicdeSqueeze — FilmStudio records the phone; HDMI Monitor is camera HDMI on iPad.</p>
-    <div class="shoot-doors__grid">
-      <a class="shoot-door shoot-door--anamorphic" href="/anamorphic-desqueeze-iphone.html">
-        <div class="shoot-door__media">
-          <img src="/assets/marketing/anamorphic-feature-live.jpg" width="1080" height="810" alt="AnamorphicdeSqueeze live desqueeze UI" loading="lazy" decoding="async">
-        </div>
-        <div class="shoot-door__body">
-          <span class="shoot-door__job">Lens squeeze</span>
-          <h3 class="shoot-door__name">AnamorphicdeSqueeze</h3>
-          <p class="shoot-door__copy">Live desqueeze while you roll. CinemaScope delivery. Free 1.8× · Pro for every ratio, ProRes, FCPXML.</p>
-          <span class="shoot-door__price">Pro · one-time unlock</span>
-        </div>
-      </a>
-      <a class="shoot-door shoot-door--filmstudio" href="/filmstudio.html">
-        <div class="shoot-door__media">
-          <img src="/assets/marketing/filmstudio-feature-manual.jpg" width="1080" height="810" alt="FilmStudio cinema camera UI" loading="lazy" decoding="async">
-        </div>
-        <div class="shoot-door__body">
-          <span class="shoot-door__job">iPhone record</span>
-          <h3 class="shoot-door__name">FilmStudio</h3>
-          <p class="shoot-door__copy">Phone as cinema camera — manual controls, scopes, timecode. No anamorphic desqueeze.</p>
-          <span class="shoot-door__price">Pro · one-time unlock</span>
-        </div>
-      </a>
-      <a class="shoot-door shoot-door--hdmi" href="/cinemonitor.html">
-        <div class="shoot-door__media">
-          <img src="/assets/marketing/cinemonitor-feature-scopes.jpg" width="1080" height="810" alt="HDMI Monitor - Cine on iPad" loading="lazy" decoding="async">
-        </div>
-        <div class="shoot-door__body">
-          <span class="shoot-door__job">HDMI in</span>
-          <h3 class="shoot-door__name">HDMI Monitor</h3>
-          <p class="shoot-door__copy">Camera HDMI → iPad via UVC. Free preview · Pro scopes, LUTs, Wi‑Fi viewer. No desqueeze.</p>
-          <span class="shoot-door__price">Pro · one-time unlock</span>
-        </div>
-      </a>
-    </div>
-  </section>
-
-  <section class="finish-band" id="edit" aria-labelledby="edit-title">
-    <h2 id="edit-title">Edit &amp; release — MediaUtilityPro</h2>
-    <p>After any shoot app: timeline, titles, looks, captions, then clean export. Free editing tools · Pro removes the export watermark.</p>
-    <div class="product-hero__ctas">
-      <a class="product-cta product-cta--primary" href="/mediautility.html">MediaUtilityPro overview</a>
-      <a class="product-cta" href="https://apps.apple.com/us/app/mediautilitypro/id6762476764?utm_source=desqueeze_site&amp;utm_medium=web&amp;utm_campaign=finish_band" target="_blank" rel="noopener">Get on App Store</a>
-    </div>
-  </section>
-
-  <section class="prep-band" id="prep" aria-labelledby="prep-title">
-    <h2 id="prep-title">Prep on set</h2>
-    <p>Focus math and exposure before you roll — then open a shoot app.</p>
-    <div class="prep-band__links">
-      <a class="product-cta product-cta--primary" href="/acamviewfinder.html">ACamViewfinder</a>
-      <a class="product-cta product-cta--primary" href="/light-cine.html">Light Cine</a>
-      <a class="product-cta" href="/cinelutlivegrade.html">CineLut (Mac grade)</a>
-      <a class="product-cta" href="/photo-editing.html">CineSnap Photos</a>
-    </div>
-  </section>
+  </aside>
 
   <section class="feature-showcase" id="anamorphic-features-home" aria-labelledby="home-features-title" style="max-width: 1100px; margin: 1.5rem auto 0; padding: 0 1.15rem;">
-    <h2 class="feature-showcase__title" id="home-features-title">AnamorphicdeSqueeze — money path</h2>
-    <p class="feature-showcase__lede">The desqueeze app. Free try at 1.8×. Pro unlocks every ratio and cinema delivery.</p>
+    <h2 class="feature-showcase__title" id="home-features-title">Anamorphic Desqueezer — clear features</h2>
+    <p class="feature-showcase__lede">What buyers get on iPhone / iPad / Mac. One product. No fluff.</p>
     <ul class="feature-list-clear">
-      <li><strong>Free</strong><span>Preview every ratio · 1.8× clean record &amp; export · live scopes · Standard look · H.264</span></li>
-      <li><strong>Pro</strong><span>All ratios + Custom · ProRes / 10-bit · FCPXML · merge · full looks / ISO</span></li>
-      <li><strong>Not this app</strong><span>FilmStudio = phone record · HDMI Monitor = external HDMI — neither includes desqueeze</span></li>
+      <li><strong>Live</strong><span>Correct geometry while you roll — not a post-only fix</span></li>
+      <li><strong>Scopes</strong><span>Zebras · waveform · false color · peaking on set</span></li>
+      <li><strong>Export</strong><span>CinemaScope 2.39:1 · ProRes / 10-bit · FCPXML</span></li>
+      <li><strong>Batch</strong><span>Fix a day of clips · merge · DNG stills</span></li>
     </ul>
-    <p style="margin: 0.85rem 0 0;"><a class="product-cta product-cta--primary cta-appstore-flash" href="https://apps.apple.com/app/anamorphicdesqueezer/id6757354068?utm_source=desqueeze_site&amp;utm_medium=web&amp;utm_campaign=home_features" target="_blank" rel="noopener">Get AnamorphicdeSqueeze</a> <a class="product-cta" href="/anamorphic-desqueeze-iphone.html">Full feature list →</a></p>
+    <p style="margin: 0.85rem 0 0;"><a class="product-cta product-cta--primary cta-appstore-flash" href="https://apps.apple.com/app/anamorphicdesqueezer/id6757354068?utm_source=desqueeze_site&amp;utm_medium=web&amp;utm_campaign=home_features" target="_blank" rel="noopener">Get Anamorphic Desqueezer</a> <a class="product-cta" href="/anamorphic-desqueeze-iphone.html">Full feature list →</a></p>
   </section>
 
   <section class="need-path" id="need-path" aria-labelledby="need-path-title">
@@ -739,7 +707,7 @@
     <section class="anamorphic-flow-strip" id="anamorphic-flow" aria-labelledby="anamorphic-flow-heading">
       <div class="anamorphic-flow-strip__inner">
         <h2 id="anamorphic-flow-heading" class="anamorphic-flow-strip__title">Anamorphic flow</h2>
-        <p class="anamorphic-flow-strip__lede">This hub treats anamorphic as its own lane: ratio math, monitoring, batch correction, and export—without opening a full NLE. On <strong>iPhone, iPad, and MacBook</strong>, <a href="/anamorphic-desqueeze-iphone.html">AnamorphicDesqueezer</a> is the flagship: preview every ratio free, <strong>free 1.8× clean record</strong>, Pro for all ratios / ProRes / FCPXML / merge. Free <a href="#settings">Web Studio</a> stays available for quick 1.33×–2× browser previews.</p>
+        <p class="anamorphic-flow-strip__lede">This hub treats anamorphic as its own lane: ratio math, monitoring, batch correction, and export—without opening a full NLE. On <strong>iPhone, iPad, and MacBook</strong>, <a href="/anamorphic-desqueeze-iphone.html">Anamorphic Desqueezer</a> is the flagship: <strong>live-record</strong> desqueeze, scopes, ProRes / 10-bit, and FCPXML. Free <a href="#settings">Web Studio</a> stays available for quick 1.33×–2× browser previews.</p>
         <p class="anamorphic-flow-strip__lede"><strong>Android (Google Play):</strong> <a href="#android-anamorphic-batch">Anamorphic Desqueezer</a> for batch video and stills, Cinemascope 2.39:1 up to 4K, LUT pipeline, and LiveGrade-style monitoring with 3D LUT + CDL. <a href="#android-anamorphic-pro-cam">Anamorphic Desqueeze Pro Cam</a> for live de-squeeze on set, Post Studio trims, scopes, and recording—corrected files land in DCIM without a desktop round-trip.</p>
         <p class="anamorphic-flow-strip__lede"><strong>Windows:</strong> <a href="#windows-anamorphic-pro">AnamorphicDesqueezePro</a> for folder-based batch de-squeeze, CinemaScope presets, LUT/CDL, and EDL-friendly exports when you want tower or laptop-class throughput.</p>
         <p class="anamorphic-flow-strip__lede"><strong>Stay on site:</strong> <a href="/anamorphic.html">AnamorphicdeSqueeze lane</a> · <a href="/anamorphic-desqueeze-iphone.html">iOS product page</a> · <a href="/get-apps.html">Get apps</a> · <a href="/how-to-desqueeze-1-33x.html">1.33× how-to</a> · <a href="/cinemascope-export-online.html">Cinemascope export</a> · <a href="/guides.html">Guides</a>.</p>
@@ -757,7 +725,7 @@
             <img src="assets/app-icons/ios-anamorphic.png" alt="Anamorphic Desqueezer app icon">
           </div>
           <div class="product-card__title">Anamorphic Desqueezer</div>
-          <p class="product-card__body"><strong>Live-record</strong> desqueezed. Free: preview every ratio · 1.8× clean record. Pro: all ratios · ProRes / 10-bit · FCPXML · merge. <a href="/anamorphic-desqueeze-iphone.html">AnamorphicDesqueezer overview</a>.</p>
+          <p class="product-card__body"><strong>Live-record</strong> desqueezed, scopes, CinemaScope ProRes / 10-bit, FCPXML, batch merge. <a href="/anamorphic-desqueeze-iphone.html">Anamorphic Desqueezer overview</a>.</p>
           <a class="product-card__cta" href="/anamorphic-desqueeze-iphone.html">
             Anamorphic Desqueezer overview
             <span class="product-card__cta-arrow">→</span>
@@ -778,7 +746,7 @@
             <img src="assets/app-icons/ios-acamviewfinder.png" alt="ACamViewfinder app icon">
           </div>
           <div class="product-card__title">ACamViewfinder</div>
-          <p class="product-card__body">Free Quick Diopter, Diopter Result, DOF &amp; Hyperfocal. ACam Pro unlocks Precision, Split Focus, FOV, Focal Match, and lens packages. Super 35 · ALEXA · Full Frame — offline, no account. <a href="/acamviewfinder.html">ACamViewfinder overview</a>.</p>
+          <p class="product-card__body">Offline diopter, DOF, hyperfocal, FOV, and split-framing for focus pullers and 1st ACs. Super 35, ALEXA, Full Frame presets — works on set, no account. <a href="/acamviewfinder.html">ACamViewfinder overview</a>.</p>
           <a class="product-card__cta" href="/acamviewfinder.html">
             ACamViewfinder overview
             <span class="product-card__cta-arrow">→</span>
@@ -795,7 +763,7 @@
             <img src="assets/app-icons/ios-light-cine.png" alt="Light Cine app icon">
           </div>
           <div class="product-card__title">Light Cine</div>
-          <p class="product-card__body">Free live cinema meter + histogram. Pro: false color, waveform, zebras, key/fill, Exposure Match, calibration, PDF/CSV/JSON. <a href="/light-cine.html">Light Cine overview</a>.</p>
+          <p class="product-card__body">Cinema exposure and lighting for DPs and gaffers: metering, false color, waveform, key/fill ratio, exposure match. Private on-device. <a href="/light-cine.html">Light Cine overview</a>.</p>
           <a class="product-card__cta" href="/light-cine.html">
             Light Cine overview
             <span class="product-card__cta-arrow">→</span>
@@ -812,7 +780,7 @@
             <img src="assets/app-icons/ios-hdmi-monitor-cine.png" alt="CineMonitor app icon">
           </div>
           <div class="product-card__title">CineMonitor</div>
-          <p class="product-card__body">Free HDMI/UVC preview, framelines, zoom. Pro lifetime: peaking, zebra, false color, scopes, .cube, Wi‑Fi Broadcast to iPhone. <a href="/cinemonitor.html">HDMI Monitor overview</a>.</p>
+          <p class="product-card__body">iPad field monitor (<em>HDMI Monitor - Cine</em>). HDMI/UVC capture, scopes, .cube LUTs, peaking, zebra. <a href="/cinemonitor.html">CineMonitor overview</a>.</p>
           <a class="product-card__cta" href="/cinemonitor.html">
             CineMonitor overview
             <span class="product-card__cta-arrow">→</span>
@@ -859,8 +827,8 @@
 
         <article class="product-card" id="utilities">
           <div class="product-card__tag">iPhone · iPad · Mac · <a href="/mediautility.html">Product overview</a></div>
-          <div class="product-card__media product-card__media--icon">
-            <img src="assets/app-icons/ios-mediautilitypro.png" width="92" height="92" alt="MediaUtilityPro app icon">
+          <div class="product-card__icon" aria-hidden="true">
+            <img src="assets/app-icons/ios-mediautilitypro.png" alt="MediaUtilityPro app icon">
           </div>
           <div class="product-card__title">MediaUtilityPro</div>
           <p class="product-card__body"><strong>Timeline editor</strong> after desqueeze or grade — cut, captions, VO, LUTs, ProRes / 4K export. Free forever; Filmmaker Pro is a one-time unlock. <a href="/mediautility.html">MediaUtilityPro overview</a>.</p>
@@ -881,9 +849,6 @@
 
         <article class="product-card" id="photos">
           <div class="product-card__tag">iPhone · iPad · Windows · <a href="/photo-editing.html">Product overview</a></div>
-          <div class="product-card__media product-card__media--icon">
-            <img src="assets/store-shots/cinesnap-icon.png" width="92" height="92" alt="CineSnap AI app icon">
-          </div>
           <div class="product-card__title">Photo editing — CineSnap AI</div>
           <p class="product-card__body">Cinematic stills: film presets, one-tap grades, batch export for galleries and delivery. <a href="/photo-editing.html">Photo editing overview</a>.</p>
           <a class="product-card__cta" href="/photo-editing.html">
@@ -1324,9 +1289,9 @@
     </div>
   </footer>
 
-  <div class="sticky-buy" role="region" aria-label="Get AnamorphicdeSqueeze">
-    <a class="sticky-buy__main" href="https://apps.apple.com/app/anamorphicdesqueezer/id6757354068?utm_source=desqueeze_site&amp;utm_medium=web&amp;utm_campaign=studio_sticky" target="_blank" rel="noopener">Get AnamorphicdeSqueeze</a>
-    <a class="sticky-buy__secondary" href="#shoot">Choose how you shoot</a>
+  <div class="sticky-buy" role="region" aria-label="Apple App Store links">
+    <a class="sticky-buy__main" href="#app-store-strip">Apple App Store links</a>
+    <a class="sticky-buy__secondary" href="https://apps.apple.com/app/cinelutlivegrade/id6760215504" target="_blank" rel="noopener">CineLut — Store</a>
   </div>
 
   <!-- JSZip for batch ZIP (keep as you had) -->
@@ -1386,6 +1351,6 @@
       } catch(e) {}
     })();
   </script>
-  <script src="/assets/site-chrome.js?v=48"></script>
+  <script src="/assets/site-chrome.js?v=44"></script>
 </body>
 </html>

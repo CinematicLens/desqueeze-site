@@ -112,39 +112,45 @@
   }
 
   function shouldShowAnamorphicPromo() {
-    /* Inset square promo fights the full-bleed studio / product heroes — keep off. */
-    return false;
+    if (document.body && document.body.getAttribute('data-no-anamorphic-promo') === 'true') {
+      return false;
+    }
+    var path = normalizePromoPath(window.location.pathname);
+    return ANAMORPHIC_PROMO_SKIP_PAGES.indexOf(path) === -1;
   }
 
   /* -------- Site-wide main nav -------- */
   /* Only Document Management System is hidden from nav (page still live). */
   var SITE_NAV = [
-    { id: 'studio', label: 'Studio', href: '/', title: 'DeSqueeze Studio · cinema kit' },
-    { id: 'shoot', label: 'Shoot', href: '/#shoot', title: 'Shoot · pick one Pro shoot app' },
-    { id: 'edit', label: 'Edit', href: '/mediautility.html', title: 'MediaUtilityPro · edit, titles, release' },
-    { id: 'prep', label: 'Prep', href: '/#prep', title: 'ACamViewfinder · Light Cine' },
-    { id: 'apps', label: 'Apps', href: '/get-apps.html', title: 'All store links' },
+    { id: 'anamorphic', label: 'AnamorphicdeSqueeze', href: '/anamorphic.html', title: 'AnamorphicdeSqueeze · live desqueeze' },
+    { id: 'get-apps', label: 'Get apps', href: '/get-apps.html' },
+    { id: 'acam', label: 'ACamViewfinder', href: '/acamviewfinder.html', title: 'ACamViewfinder · focus / diopter' },
+    { id: 'light-cine', label: 'Light Cine', href: '/light-cine.html', title: 'Light Cine · expose & light' },
+    { id: 'cinema-monitor', label: 'HDMI Monitor', href: '/cinemonitor.html', title: 'HDMI Monitor - Cine · iPad field monitor' },
+    { id: 'livegrade', label: 'CineLut', href: '/cinelutlivegrade.html', title: 'CineLut Live Grade' },
+    { id: 'utilities', label: 'MediaUtilityPro', href: '/mediautility.html', title: 'MediaUtilityPro · timeline editor' },
+    { id: 'photos', label: 'Photos', href: '/photo-editing.html', title: 'CineSnap AI · Photo editing' },
+    { id: 'win-anamorphic', label: 'Windows', href: '/windows-tools.html', title: 'Windows anamorphic tools' },
     { id: 'guides', label: 'Guides', href: '/guides.html' }
   ];
 
   var NAV_ACTIVE_BY_PATH = {
-    '/index.html': 'studio',
-    '/cinema-monitors.html': 'shoot',
-    '/virtual-monitors.html': 'shoot',
-    '/cinemonitor.html': 'shoot',
-    '/filmstudio.html': 'shoot',
-    '/acamviewfinder.html': 'prep',
-    '/light-cine.html': 'prep',
-    '/anamorphic.html': 'shoot',
-    '/anamorphic-desqueeze-iphone.html': 'shoot',
-    '/moment-anamorphic-desqueeze.html': 'shoot',
-    '/sirui-anamorphic-desqueeze.html': 'shoot',
-    '/cinemascope-export-online.html': 'shoot',
-    '/get-apps.html': 'apps',
-    '/cinelutlivegrade.html': 'apps',
-    '/mediautility.html': 'edit',
-    '/photo-editing.html': 'apps',
-    '/windows-tools.html': 'apps',
+    '/index.html': 'anamorphic',
+    '/cinema-monitors.html': 'cinema-monitor',
+    '/virtual-monitors.html': 'cinema-monitor',
+    '/cinemonitor.html': 'cinema-monitor',
+    '/acamviewfinder.html': 'acam',
+    '/light-cine.html': 'light-cine',
+    '/anamorphic.html': 'anamorphic',
+    '/anamorphic-desqueeze-iphone.html': 'anamorphic',
+    '/moment-anamorphic-desqueeze.html': 'anamorphic',
+    '/sirui-anamorphic-desqueeze.html': 'anamorphic',
+    '/cinemascope-export-online.html': 'anamorphic',
+    '/get-apps.html': 'get-apps',
+    '/cinelutlivegrade.html': 'livegrade',
+    '/mediautility.html': 'utilities',
+    '/photo-editing.html': 'photos',
+    '/windows-tools.html': 'win-anamorphic',
     '/guides.html': 'guides',
     '/how-to-desqueeze-1-33x.html': 'guides'
   };
@@ -226,35 +232,6 @@
     inner.appendChild(link);
     banner.appendChild(inner);
     header.insertAdjacentElement('afterend', banner);
-  }
-
-  /* Extended Black Friday sale title — sitewide, points to apps catalog */
-  var SALE_TITLE = {
-    href: '/get-apps.html',
-    label: 'Extended Black Friday — up to 70% off. Check individual apps for sales.'
-  };
-
-  function buildSaleTitle() {
-    if (document.querySelector('.sale-title')) {
-      return;
-    }
-    var header = document.querySelector('.site-header');
-    if (!header || !document.body) {
-      return;
-    }
-
-    var bar = document.createElement('div');
-    bar.className = 'sale-title';
-    bar.setAttribute('role', 'status');
-
-    var link = document.createElement('a');
-    link.className = 'sale-title__link';
-    link.href = SALE_TITLE.href;
-    link.textContent = SALE_TITLE.label;
-
-    bar.appendChild(link);
-    document.body.insertBefore(bar, header);
-    document.body.classList.add('has-sale-title');
   }
 
   function buildFooterTrust() {
@@ -868,7 +845,6 @@
   }
 
   function onDomReady() {
-    buildSaleTitle();
     buildSiteNav();
     buildAnamorphicPromoBanner();
     buildLanguageSwitcher();
