@@ -2,6 +2,6 @@ User-agent: *
 Allow: /
 
 # Primary markets: United States & Canada (English). Site serves worldwide.
-# High-intent pages: /relay (YouTube Studio upload guide), /guides, /get-apps.html, product pages.
+# High-intent pages: /relay (YouTube Studio upload guide), /guides, product pages.
 # Submit sitemap in Google Search Console: https://search.google.com/search-console
 Sitemap: https://anamorphic-desqueeze.com/sitemap.xml

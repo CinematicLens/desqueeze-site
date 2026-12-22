@@ -120,10 +120,9 @@
   }
 
   /* -------- Site-wide main nav -------- */
-  /* Only Document Management System is hidden from nav (page still live). */
+  /* Document Management System and Get apps are hidden from nav. */
   var SITE_NAV = [
     { id: 'anamorphic', label: 'AnamorphicdeSqueeze', href: '/anamorphic.html', title: 'AnamorphicdeSqueeze · live desqueeze' },
-    { id: 'get-apps', label: 'Get apps', href: '/get-apps.html' },
     { id: 'acam', label: 'ACamViewfinder', href: '/acamviewfinder.html', title: 'ACamViewfinder · focus / diopter' },
     { id: 'light-cine', label: 'Light Cine', href: '/light-cine.html', title: 'Light Cine · expose & light' },
     { id: 'cinema-monitor', label: 'HDMI Monitor', href: '/cinemonitor.html', title: 'HDMI Monitor - Cine · iPad field monitor' },
@@ -146,7 +145,6 @@
     '/moment-anamorphic-desqueeze.html': 'anamorphic',
     '/sirui-anamorphic-desqueeze.html': 'anamorphic',
     '/cinemascope-export-online.html': 'anamorphic',
-    '/get-apps.html': 'get-apps',
     '/cinelutlivegrade.html': 'livegrade',
     '/mediautility.html': 'utilities',
     '/photo-editing.html': 'photos',
